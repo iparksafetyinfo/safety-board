@@ -459,8 +459,19 @@ table.log td.w{white-space:normal; min-width:230px; word-break:keep-all}
   .mt b{font-size:26px}
   .mt span{font-size:10px}
   .metrics{gap:8px}
-  .slab-map{min-height:0}
-  .slab-map .site-view{max-height:56vh}
+  /* 모바일 — 지도 칸이 높이 0 으로 무너지지 않도록 실제 높이를 줍니다.
+     (min-height 만 풀면 site-view 의 flex:1 이 잡을 높이가 없어 사진이
+      칸 밖으로 흘러나와 우측 정보판 뒤에 깔립니다) */
+  .slab-map{order:-1; min-height:64vh}
+  /* 편집 도구(경로 그리기·도면 맞추기)는 폰에서 쓸 일이 없고 머리글만
+     3줄로 늘려 지도를 잡아먹으므로 감춥니다 */
+  .slab-map #routeBtn, .slab-map #fitBtn{display:none}
+  .slab-map .slab-hd{gap:6px}
+  .slab-map .site-tools .lnk{padding:6px 9px; font-size:12px}
+  /* 범례는 등급만 — 업체·획지수는 폰에서 줄만 차지합니다 */
+  .slab-map .keys .vkey, .slab-map .keys .muted-key{display:none}
+  .slab-map .site-view{flex:1; min-height:200px; max-height:none}
+  .slab-map .site-detail{max-height:60%}
   .stat-grid{padding:0 12px 14px}
   .stat-metrics{grid-template-columns:repeat(3,1fr); padding:10px 12px}
   .rk{grid-template-columns:78px 1fr 46px}

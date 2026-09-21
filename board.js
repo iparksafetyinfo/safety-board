@@ -758,7 +758,7 @@ function paintKeys() {
     C.grades.map(g => `<span><i style="background:${g.color}"></i>${H(g.label)}</span>`).join('') +
     `<span><i style="background:#6E6E70"></i>미지정</span>` +
     (C.vendors || []).map(v =>
-      `<span title="업체 식별 테두리색"><i class="ring" style="border-color:${vendorColor(v)}"></i>${H(v)}</span>`).join('') +
+      `<span class="vkey" title="업체 식별 테두리색"><i class="ring" style="border-color:${vendorColor(v)}"></i>${H(v)}</span>`).join('') +
     `<span class="muted-key">획지 ${ZN.length}</span>`;
 }
 
