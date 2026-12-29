@@ -236,6 +236,30 @@
             ".validate": "$phone.matches(/^01[0-9]{8,9}$/) && newData.isString() && newData.val().matches(/^[0-9]{1,3}$/)"
           }
         },
+        "mysign": {
+          "$uid": {
+            ".read": "auth != null && $uid === auth.uid && root.child('field').child($code).child('members').child(auth.uid).exists()",
+            ".write": "auth != null && (($uid === auth.uid && root.child('field').child($code).child('members').child(auth.uid).exists()) || ((root.child('field').child($code).child('members').child(auth.uid).val() === 'own' || root.child('field').child($code).child('members').child(auth.uid).child('rank').val() === 'own') && !newData.exists()))",
+            ".validate": "newData.isString() && newData.val().length <= 200000 && newData.val().matches(/^data:image\\/png;base64,/)"
+          }
+        },
+        "workers": {
+          ".read": "auth != null && ((root.child('field').child($code).child('members').child(auth.uid).val() === 'own' || root.child('field').child($code).child('members').child(auth.uid).child('rank').val() === 'own') || ((root.child('field').child($code).child('members').child(auth.uid).val() === 'edit' || root.child('field').child($code).child('members').child(auth.uid).child('rank').val() === 'edit') && !root.child('field').child($code).child('members').child(auth.uid).child('vendor').exists()))",
+          "$v": {
+            ".read": "auth != null && (root.child('field').child($code).child('members').child(auth.uid).val() === 'edit' || root.child('field').child($code).child('members').child(auth.uid).child('rank').val() === 'edit') && data.child('v').val() === root.child('field').child($code).child('members').child(auth.uid).child('vendor').val()",
+            ".write": "auth != null && (root.child('field').child($code).child('members').child(auth.uid).val() === 'own' || root.child('field').child($code).child('members').child(auth.uid).child('rank').val() === 'own')",
+            ".validate": "newData.hasChildren(['v','names'])",
+            "v": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60"
+            },
+            "names": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 30000"
+            },
+            "$o": {
+              ".validate": false
+            }
+          }
+        },
         "$rest": {
           ".read": false,
           ".write": false

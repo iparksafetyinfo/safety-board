@@ -35,6 +35,9 @@ main{max-width:1180px;margin:0 auto;padding:22px 16px 110px}
 .mem{background:#fff;border-radius:6px;padding:12px 16px;margin-bottom:8px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
 .mem .m{color:var(--sub);font-size:14px}.mem .row{display:flex;gap:8px;flex-wrap:wrap}.mem select{height:42px;border:1px solid #9b9ca0;border-radius:4px;background:#fff;padding:0 8px;font-size:15px}
 .team h2{font-size:18px;margin:22px 0 10px}
+.mpick{max-height:46vh;overflow:auto;border-top:1px solid var(--line)}.mpick label[hidden]{display:none}.mysig{height:60px;max-width:100%;object-fit:contain;border:1px solid var(--line);padding:4px}
+dialog textarea{width:100%;border:1px solid #9b9ca0;border-radius:4px;padding:10px;font-size:16px}#pickM{min-height:32px;padding:0 8px;font-size:12px;margin-top:5px}
+dialog{max-height:94vh;overflow:auto}
 .foot{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
 .foot button{flex:0 1 180px;min-height:48px;padding:0 8px}
 .sglog{width:210mm;max-width:100%;margin:14px auto 0;font-size:14px;color:var(--sub);padding:0 4px}.sglog b{color:var(--ink)}.sglog p{margin:2px 0}.err{color:var(--red);margin:6px 0}
@@ -125,7 +128,7 @@ canvas{width:100%;height:190px;border:1px solid #9b9ca0;touch-action:none;displa
  .v input,.v textarea,.men input{font-size:16px;min-height:44px}.men{grid-template-columns:1fr 1fr}.men>div,.men>div:nth-child(n+5){border-bottom:1px solid #a4a5a8}.men>div:nth-child(2n){border-right:0}
  .g3{grid-template-columns:1fr auto}.g3 .l{grid-column:1/-1}.g3 .c{font-size:13px}.fault{grid-template-columns:1fr}
  .appr{grid-template-columns:104px 1fr}.appr .l,.appr .sg{font-size:14px}.appr .sg{flex-wrap:nowrap;justify-content:space-between}.appr .sg span{flex:0 1 auto}
- .ch{grid-template-columns:1fr}
+ .ch{grid-template-columns:1fr}#pickM{min-height:42px;font-size:14px}
  .ck{grid-template-columns:34px 1fr 1fr}.ck .h{display:none}.ck .b{grid-column:2/-1;justify-content:flex-start;text-align:left;font-size:14px;white-space:normal}.ck .t{grid-column:1/-1;font-size:14px}
  .ck label{gap:6px;font-size:13px;white-space:nowrap}.ck{grid-template-columns:1fr 1fr 1fr}.ck .n{grid-column:1/2}.ck label em{display:inline}
  .pic{height:52vw}.cap input{font-size:16px}
@@ -162,7 +165,7 @@ canvas{width:100%;height:190px;border:1px solid #9b9ca0;touch-action:none;displa
   <div id="jacc"><label for="jp">휴대폰번호 (로그인 아이디)</label><input id="jp" inputmode="tel" autocomplete="username" placeholder="01012345678">
   <label for="j1">비밀번호 (6자 이상)</label><input type="password" id="j1" minlength="6" autocomplete="new-password">
   <label for="j2">비밀번호 확인</label><input type="password" id="j2" autocomplete="new-password"></div>
-  <details class="agree"><summary>개인정보 수집·이용 안내</summary><p>수집 항목: 이름, 소속 업체, 휴대폰번호<br>이용 목적: 로그인, 작업계획서 작성자와 서명자 확인<br>보관 장소: 구글 Firebase(싱가포르 서버)<br>보관 기간: 공사 종료 또는 삭제를 요청할 때까지<br>동의하지 않을 수 있으며, 이 경우 가입할 수 없습니다.</p></details>
+  <details class="agree"><summary>개인정보 수집·이용 안내</summary><p>수집 항목: 이름, 소속 업체, 휴대폰번호, 서명<br>이용 목적: 로그인, 작업계획서 작성자와 서명자 확인<br>보관 장소: 구글 Firebase(싱가포르 서버)<br>보관 기간: 공사 종료 또는 삭제를 요청할 때까지<br>동의하지 않을 수 있으며, 이 경우 가입할 수 없습니다.</p></details>
   <label class="pick" style="margin:0"><input type="checkbox" id="ja" required>개인정보 수집·이용에 동의합니다</label>
   <p class="err" id="jerr" role="alert" hidden></p><button class="main">가입 신청</button><button type="button" id="goLogin">로그인으로 돌아가기</button>
 </form>
@@ -200,12 +203,12 @@ const C=window.FIELD||{field:{code:'DEMO',name:'',},vendors:[],roles:{}},$=s=>do
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const DEMO=new URLSearchParams(location.search).has('demo');
 const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const S={me:null,rows:[],month:day().slice(0,7),fv:'',fq:'',mem:{},joins:{}};
+const S={me:null,rows:[],month:day().slice(0,7),fv:'',fq:'',mem:{},joins:{},sig:null,wk:{}};
 const HOST=C.submission?.exempt?.[0]||C.vendors?.[0]||'원청';
 let R=null,F={},tab='plan',dirty=false,dirtyF=new Set(),stop=null,busy=false,page='list';
 
 /* ══════ 저장소 ══════ */
-const mem={plans:{},files:{},members:{},joins:{},logins:{}};
+const mem={plans:{},files:{},members:{},joins:{},logins:{},workers:{},mysign:{}};
 const root=()=>'field/'+C.field.code,ref=p=>firebase.database().ref(root()+'/'+p);
 const db={
  watch(m,cb,err){
@@ -222,6 +225,7 @@ const db={
  team(cb){if(DEMO){db.tping=()=>cb(mem.members,mem.joins);db.tping();return()=>{}}
   const a=ref('members'),b=ref('joins');let m=null,j=null;const f=()=>m&&j&&cb(m,j),h=a.on('value',s=>{m=s.val()||{};f()},fail),g=b.on('value',s=>{j=s.val()||{};f()},fail);return()=>{a.off('value',h);b.off('value',g)}},
  async put(o){if(DEMO){for(const[p,v]of Object.entries(o)){const k=p.split('/');let t=mem;while(k.length>1){const n=k.shift();t=t[n]??={}}v===null?delete t[k[0]]:t[k[0]]=v}db.tping&&db.tping()}else await firebase.database().ref(root()).update(o)},
+ async one(p){if(DEMO){let t=mem;for(const k of p.split('/'))t=t?.[k];return t??null}return(await ref(p).get()).val()},
  async ver(p){return DEMO?mem.logins[p]||'0':(await ref('logins/'+p).get()).val()||'0'},
  async setFile(id,k,v){if(DEMO){(mem.files[id]??={});v?mem.files[id][k]=v:delete mem.files[id][k]}else await ref('planFiles/'+id+'/'+k).set(v)},
  async dropFiles(id){if(DEMO)delete mem.files[id];else await ref('planFiles/'+id).remove()}
@@ -237,6 +241,8 @@ const blank=type=>({type,site:C.field.name,made:day(),vendor:S.me?.rank==='edit'
 const mark=d=>{let h=0;for(const c of JSON.stringify([d.site,d.vendor,d.from,d.to,d.task,d.where,d.menText,d.men,d.work]))h=h*31+c.charCodeAt()|0;return h};
 const canEdit=r=>S.me.rank==='own'||S.me.rank==='edit'&&!r.done&&(!S.me.vendor||!r.id||r.vendor===S.me.vendor);
 const canDel=r=>r.id&&(S.me.rank==='own'||S.me.rank==='edit'&&r.by===S.me.uid&&!r.done);
+const vkey=v=>v.replace(/[.#$\[\]\/\s]/g,'_');
+const names=t=>[...new Set(t.split(/[\n\t,;]+/).map(x=>x.trim().replace(/\s+/g,' ')).filter(x=>x.length>1&&x.length<=30&&!/\d/.test(x)&&!/^(이름|성명|업체|업체명|소속|직종|공종|직책|직위|팀|연번|순번|번호|생년월일|나이|성별|국적|주소|연락처|전화번호|휴대폰|휴대폰번호|비고|남|여|내국인|외국인|NO\.?)$/i.test(x)))];
 const roleOf=m=>m.rank==='own'?'원청 관리자':m.rank==='view'?'조회':m.vendor||'원청 직원';
 const merge=(b,m,x)=>{const o={...x};for(const k of Object.keys(m)){const v=m[k];
   if(Array.isArray(v)){o[k]=Array.from({length:Math.max(v.length,(x[k]||[]).length)},(_,i)=>v[i]!==undefined&&v[i]!==(b[k]||[])[i]?v[i]:(x[k]||[])[i]??v[i])}
@@ -259,7 +265,7 @@ function planSheet(ed){const d=R.d,T=TYPES[d.type];
  <div class="g g4">${L('협력회사명')}${f('vendor',lock+' aria-label="협력회사명"')}${L('작업일자')}${ed?`<div class="v"><div class="dt"><input type="date" data-k="from" id="f-from" value="${E(d.from)}" aria-label="작업 시작일">~<input type="date" data-k="to" id="f-to" value="${E(d.to)}" aria-label="작업 종료일(하루면 비움)"></div></div>`:`<div class="v"><p>${E(dates(d))}</p></div>`}
  ${L('주요 작업내용')}${f('task','aria-label="주요 작업내용"')}${L('작업위치')}${f('where','list="wheres" aria-label="작업위치"')}</div>
  <div class="g g4">${L('관리감독자','(당사)')}<div class="v">${sig('s1','인',ed)}</div>${L(...T.second)}<div class="v">${sig('s2','인',ed)}</div></div>
- <div class="g g2">${L('작업인원')}${T.men===1?f('menText','aria-label="작업인원"'):`<div class="men">${d.men.map((m,i)=>`<div>${NUM[i]} 성명${ed?`<input data-men="${i}" id="m-${i}" value="${E(m)}" aria-label="작업인원 ${i+1}">`:`<b>${E(m)}</b>`}</div>`).join('')}</div>`}</div>
+ <div class="g g2">${ed?`<div class="l"><span>작업인원</span><button type="button" id="pickM">명단에서 선택</button></div>`:L('작업인원')}${T.men===1?f('menText','aria-label="작업인원"'):`<div class="men">${d.men.map((m,i)=>`<div>${NUM[i]} 성명${ed?`<input data-men="${i}" id="m-${i}" list="mlist" value="${E(m)}" aria-label="작업인원 ${i+1}">`:`<b>${E(m)}</b>`}</div>`).join('')}</div>`}</div>
  <div class="g g2 gwork"><div class="l"><span>세부작업내용</span><span style="font-weight:500">(작업순서 및<br> 세부 작업방법)</span></div><div class="v work">${ta('work')}</div></div>
  <div class="g g3"><div class="ttl">중점 안전관리사항</div>${T.focus.map(r=>L(r[0])+`<div class="c">${E(r[1])}</div><div class="c">${r[2]}</div>`).join('')}</div>
  <div class="g fault">${L('부적정 조치사항 /\n재확인 결과')}<div class="v">${ta('fault')}</div></div>
@@ -299,13 +305,18 @@ async function open(r){
   if(a==='y'){for(const k of Object.keys(dr.signs||{}))if(!F['sig_'+k])delete dr.signs[k];for(const k of Object.keys(dr.ph||{}))if(!F['ph_'+k])delete dr.ph[k];R.d={...R.d,...dr};dirty=true}else if(a==='x')dropDraft()}
  R.base=structuredClone(r.d);scrollTo(0,0);draw()}
 function draw(){const ed=canEdit(R),y=scrollY,old=Object.values(R.d.signs).some(s=>s.h!==mark(R.d));
- $('#main').innerHTML=`<datalist id="vendors">${(C.vendors||[]).map(v=>`<option value="${E(v)}">`).join('')}</datalist><datalist id="wheres">${(C.map?.zones||[]).map(z=>`<option value="${E(z.seg+' '+z.name)}">`).join('')}</datalist>
+ $('#main').innerHTML=`<datalist id="vendors">${(C.vendors||[]).map(v=>`<option value="${E(v)}">`).join('')}</datalist><datalist id="mlist"></datalist><datalist id="wheres">${(C.map?.zones||[]).map(z=>`<option value="${E(z.seg+' '+z.name)}">`).join('')}</datalist>
  <div class="tools"><div class="tabs">${[['plan','1 계획서'],['check','2 체크리스트'],['photo','3 사진']].map(t=>`<button data-tab="${t[0]}" class="${tab===t[0]?'on':''}" aria-pressed="${tab===t[0]}">${t[1]}</button>`).join('')}</div>
  ${!R.id&&ed?'<button id="load">지난 계획서 불러오기</button>':''}${R.id&&S.me.rank!=='view'?'<button id="moreB">더보기</button>':''}</div>
  <p class="info${old?' warn':''}">${old?'주황색 테두리의 서명은 계획 내용이 바뀌기 전에 받은 것입니다. 내용을 확인하고 다시 서명받으세요.':R.done?(ed?'등록완료된 계획서입니다.':'등록완료되어 수정할 수 없습니다. 수정이 필요하면 원청 관리자에게 완료 취소를 요청하세요.'):ed?'노란 칸을 누르면 입력할 수 있습니다. 서명 칸은 누르면 서명창이 열립니다.':'조회만 할 수 있습니다.'}</p>
  <div id="sheet">${{plan:planSheet,check:checkSheet,photo:photoSheet}[tab](ed)}</div>${tab==='photo'&&ed&&R.d.caps.length<18?'<p style="text-align:center"><button id="more">사진 6칸 추가</button></p>':''}${tab==='plan'?signLog():''}
  <div class="foot"><button id="back">목록</button><button id="prt">출력</button>${ed?`<button id="save"${R.done?' class="main"':''}>저장</button>${R.done?'':'<button id="done" class="main">등록완료</button>'}`:''}</div>`;
- document.querySelectorAll('#sheet textarea').forEach(grow);scrollTo(0,y)}
+ document.querySelectorAll('#sheet textarea').forEach(grow);fillMen();scrollTo(0,y)}
+const fillMen=()=>{const l=$('#mlist'),b=$('#pickM'),w=S.wk[R.d.vendor]||[];if(l)l.innerHTML=w.map(n=>`<option value="${E(n)}">`).join('');if(b)b.hidden=!w.length};
+async function pickMen(){const w=S.wk[R.d.vendor]||[],one=TYPES[R.d.type].men===1,cur=one?names(R.d.menText):R.d.men.map(x=>x.trim()).filter(Boolean),all=[...new Set([...cur,...w])];
+ const p=ask('작업인원 선택',`<input type="text" id="mq" placeholder="이름 검색" aria-label="이름 검색"><div class="mpick">${all.map(n=>`<label class="pick"><input type="checkbox" value="${E(n)}"${cur.includes(n)?' checked':''}>${E(n)}</label>`).join('')}</div>`,[['취소',null],['선택 완료',()=>{const v=[...document.querySelectorAll('.mpick input:checked')].map(i=>i.value);if(!one&&v.length>8){toast('양식 칸이 8개라 8명까지 선택할 수 있습니다.',true);return}return v},'main']]);
+ $('#mq').oninput=e=>document.querySelectorAll('.mpick label').forEach(l=>l.hidden=!l.textContent.includes(e.target.value.trim()));
+ const v=await p;if(!v)return;if(one)R.d.menText=v.join(', ');else R.d.men=Array.from({length:8},(_,i)=>v[i]||'');touch();draw()}
 const signName=k=>({s1:'관리감독자(당사)',s2:TYPES[R.d.type].second.join('')}[k]||APPR.find(a=>a[0]===k)[1].replace('\n',' '));
 const signLog=()=>{const l=Object.entries(R.d.signs).sort((a,b)=>a[1].at-b[1].at);return l.length?`<div class="sglog"><p><b>서명 기록</b> (출력되지 않음)</p>${l.map(([k,s])=>{const t=new Date(s.at);return`<p>${E(signName(k))} · ${E(s.name)} · ${t.getMonth()+1}.${t.getDate()} ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}${s.u?' · 입력 계정 '+E(s.u):''}</p>`}).join('')}</div>`:''};
 const grow=t=>{t.style.height='0px';t.style.minHeight='0';t.style.height=Math.max(t.id==='f-work'?128:54,t.scrollHeight)+'px'};
@@ -345,18 +356,22 @@ async function finish(){const d=R.d,T=TYPES[d.type],miss=[],must=[];
 async function leave(go=showList){if(dirty){const a=await ask('저장하지 않았습니다','<p>변경한 내용을 저장할까요?</p>',[['저장 안 함','n'],['저장','y','main']]);if(!a)return;if(a==='y'&&!await save(R.done))return;if(a==='n')dropDraft()}go()}
 
 /* 서명창 */
-async function sign(k){if(S.me.vendor&&!['s2','a1'].includes(k)){toast('원청 담당자가 본인 계정으로 서명하는 칸입니다.',true);return}
- const s=R.d.signs[k];let ink=false;
- const p=ask('서명',`<input type="text" id="sn" placeholder="성명" aria-label="성명" value="${E(s?.name||S.me.name||'')}" list="supers"><datalist id="supers">${[...new Set(Object.values(C.roles||{}).flatMap(r=>Array.isArray(r)?r:Object.values(r).flat()))].map(n=>`<option value="${E(n.replace(/ \(.*/,''))}">`).join('')}</datalist><canvas id="pad" aria-label="서명 그리기"></canvas><p class="info" style="margin:6px 0 0">손가락이나 마우스로 서명하세요.</p>`,
-  [...(s?[['서명 삭제',()=>'del','danger']]:[]),['지우기',()=>{clear();return undefined}],['취소',0],['확인',()=>{const n=$('#sn').value.trim();if(!n){toast('성명을 입력하세요.',true);return}if(!ink){toast('서명을 그려 주세요.',true);return}return{n,img:trim()}},'main']]);
- const c=$('#pad'),b=c.getBoundingClientRect();c.width=b.width*2;c.height=b.height*2;const x=c.getContext('2d');x.scale(2,2);x.lineWidth=3;x.lineCap=x.lineJoin='round';x.strokeStyle='#111';
- let bx=[1e9,1e9,0,0],on=false;const clear=()=>{x.clearRect(0,0,c.width,c.height);ink=false;bx=[1e9,1e9,0,0]};
+async function padDlg(title,html,btns,name){let ink=false,c,x,bx,on=false;const clear=()=>{x.clearRect(0,0,c.width,c.height);ink=false;bx=[1e9,1e9,0,0]};
+ const p=ask(title,html+'<canvas id="pad" aria-label="서명 그리기"></canvas><p class="info" style="margin:6px 0 0">손가락이나 마우스로 서명하세요.</p>',[...btns,['지우기',()=>{clear();return undefined}],['취소',0],['확인',()=>{const n=name||$('#sn').value.trim();if(!n){toast('성명을 입력하세요.',true);return}if(!ink){toast('서명을 그려 주세요.',true);return}return{n,img:trim(),keep:!!$('#keep')?.checked}},'main']]);
+ c=$('#pad');const b=c.getBoundingClientRect();c.width=b.width*2;c.height=b.height*2;x=c.getContext('2d');x.scale(2,2);x.lineWidth=3;x.lineCap=x.lineJoin='round';x.strokeStyle='#111';bx=[1e9,1e9,0,0];
  const at=e=>{const q=c.getBoundingClientRect(),X=e.clientX-q.left,Y=e.clientY-q.top;bx=[Math.min(bx[0],X),Math.min(bx[1],Y),Math.max(bx[2],X),Math.max(bx[3],Y)];return[X,Y]};
  c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);on=true;x.beginPath();x.moveTo(...at(e))};c.onpointermove=e=>{if(on){x.lineTo(...at(e));x.stroke();ink=true}};c.onpointerup=c.onpointercancel=()=>on=false;
  const trim=()=>{const w=bx[2]-bx[0]+12,h=bx[3]-bx[1]+12,o=document.createElement('canvas'),z=Math.min(1,300/w,120/h);o.width=w*z;o.height=h*z;o.getContext('2d').drawImage(c,(bx[0]-6)*2,(bx[1]-6)*2,w*2,h*2,0,0,o.width,o.height);return o.toDataURL('image/png')};
- const v=await p;if(!v)return;
- if(v==='del'){delete R.d.signs[k];delete F['sig_'+k]}else{R.d.signs[k]={name:v.n,at:Date.now(),h:mark(R.d),uid:S.me.uid,u:S.me.name||S.me.email||''};F['sig_'+k]=v.img}
- dirtyF.add('sig_'+k);touch();draw()}
+ return p}
+const keepSig=async v=>{await db.put({['mysign/'+S.me.uid]:v});S.sig=v};
+async function sign(k){if(S.me.vendor&&!['s2','a1'].includes(k)){toast('원청 담당자가 본인 계정으로 서명하는 칸입니다.',true);return}
+ const s=R.d.signs[k],me=S.me.name||'',stale=s&&s.h!==mark(R.d);
+ const put=(n,img)=>{R.d.signs[k]={name:n,at:Date.now(),h:mark(R.d),uid:S.me.uid,u:S.me.name||S.me.email||''};F['sig_'+k]=img;dirtyF.add('sig_'+k);touch();draw()};
+ /* 등록해 둔 본인 서명은 한 번 눌러 바로 넣습니다 */
+ if(S.sig&&me&&(!s||stale&&s.uid===S.me.uid&&s.name===me)){put(me,S.sig);toast(me+' 서명을 넣었습니다. 저장을 눌러야 반영됩니다. 다시 누르면 바꿀 수 있습니다.');return}
+ const v=await padDlg('서명 · '+signName(k),`<input type="text" id="sn" placeholder="성명" aria-label="성명" value="${E(s?.name||me)}" list="supers"><datalist id="supers">${[...new Set(Object.values(C.roles||{}).flatMap(r=>Array.isArray(r)?r:Object.values(r).flat()))].map(n=>`<option value="${E(n.replace(/ \(.*/,''))}">`).join('')}</datalist>${me&&!S.sig?`<label class="pick"><input type="checkbox" id="keep">${E(me)} 본인 서명으로 등록해 다음부터 바로 넣기</label>`:''}`,s?[['서명 삭제',()=>'del','danger']]:[]);
+ if(!v)return;if(v==='del'){delete R.d.signs[k];delete F['sig_'+k];dirtyF.add('sig_'+k);touch();draw();return}
+ put(v.n,v.img);if(v.keep){if(v.n!==me)toast('성명이 본인 이름과 달라 서명을 등록하지 않았습니다.',true);else try{await keepSig(v.img);toast('본인 서명으로 등록했습니다.')}catch(e){fail(e)}}}
 /* 사진 축소 */
 async function photo(i,file){try{const b=await createImageBitmap(file,{imageOrientation:'from-image'}),z=Math.min(1,1280/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*z;c.height=b.height*z;c.getContext('2d').drawImage(b,0,0,c.width,c.height);
   F['ph_'+i]=c.toDataURL('image/jpeg',.74);dirtyF.add('ph_'+i);(R.d.ph??={})[i]=1;touch();draw()}catch{toast('이 사진은 열 수 없습니다. JPG 또는 PNG로 넣어 주세요.',true)}}
@@ -376,15 +391,22 @@ function drawTeam(){const n=Object.entries(S.joins).filter(([u,j])=>j.state!=='o
  const pick=(u,m)=>`<select data-role="${E(u)}" id="r-${E(u)}" aria-label="권한">${vs.map(v=>`<option value="v:${E(v)}"${m.vendor===v?' selected':''}>협력사 · ${E(v)}</option>`).join('')}<option value="edit"${m.rank==='edit'&&!m.vendor||m.vendor===HOST?' selected':''}>원청 직원 (서명·수정)</option><option value="own"${m.rank==='own'?' selected':''}>원청 관리자</option>${m.rank==='view'?'<option value="view" selected>조회만</option>':''}</select>`;
  t.innerHTML=`<h2>승인 대기 ${wait.length}명</h2>${wait.map(([u,j])=>`<div class="mem"><div><b>${E(j.name)}</b> <span class="m">${E(j.vendor)} · ${E(tel(j.phone))}</span></div><div class="row">${pick(u,{vendor:j.vendor})}<button class="main" data-ok="${E(u)}">승인</button><button data-off="${E(u)}">거절</button></div></div>`).join('')||'<p class="info">대기 중인 가입 신청이 없습니다.</p>'}
  <h2>사용 중 ${Object.keys(S.mem).length}명</h2>${Object.entries(S.mem).map(([u,v])=>{const m=typeof v==='string'?{rank:v}:v,j=S.joins[u],me=u===S.me.uid;return `<div class="mem"><div><b>${E(m.name||j?.name||'이름 없음')}</b>${me?' (나)':''} <span class="m">${E(roleOf(m))}${j?' · '+E(tel(j.phone)):' · 상황판 계정'}</span></div>${me||!j?'':`<div class="row">${pick(u,m)}<button data-reset="${E(u)}">비밀번호 초기화</button><button class="danger" data-off="${E(u)}">차단</button></div>`}</div>`}).join('')}
- ${off.length?`<h2>차단 ${off.length}명</h2>${off.map(([u,j])=>`<div class="mem"><div><b>${E(j.name)}</b> <span class="m">${E(j.vendor)} · ${E(tel(j.phone))}</span></div><div class="row">${pick(u,{vendor:j.vendor})}<button data-ok="${E(u)}">다시 허용</button></div></div>`).join('')}`:''}`}
+ ${off.length?`<h2>차단 ${off.length}명</h2>${off.map(([u,j])=>`<div class="mem"><div><b>${E(j.name)}</b> <span class="m">${E(j.vendor)} · ${E(tel(j.phone))}</span></div><div class="row">${pick(u,{vendor:j.vendor})}<button data-ok="${E(u)}">다시 허용</button></div></div>`).join('')}`:''}
+ <h2>근로자 명단</h2><p class="info">이름을 넣어 두면 작업인원 칸에서 골라 쓸 수 있습니다. 협력사에는 자기 업체 명단만 보입니다.</p>${[...new Set([...(C.vendors||[]),...J.map(([,j])=>j.vendor),...Object.keys(S.wk)])].map(v=>`<div class="mem"><div><b>${E(v)}</b> <span class="m">${(S.wk[v]||[]).length}명</span></div><div class="row"><button data-wk="${E(v)}">명단 수정</button></div></div>`).join('')}`}
+async function editWk(v){const t=await ask(v+' 근로자 명단',`<p class="info">엑셀에서 <b>이름 열만</b> 복사해 붙여넣으세요. 한 줄에 한 명입니다. 숫자가 섞인 항목은 자동으로 빠집니다.</p><textarea id="wt2" rows="12" aria-label="근로자 이름">${E((S.wk[v]||[]).join('\n'))}</textarea>`,[['취소',null],['저장',()=>$('#wt2').value,'main']]);if(t==null)return;
+ const n=names(t).sort((a,b)=>a.localeCompare(b,'ko')),o=t.split(/[\n\t,;]+/).filter(x=>x.trim()).length-n.length;if(!n.length&&t.trim()){toast('이름을 찾지 못했습니다. 이름 열을 복사했는지 확인하세요.',true);return}
+ try{await db.put({['workers/'+vkey(v)]:n.length?{v,names:n.join('\n')}:null});if(n.length)S.wk[v]=n;else delete S.wk[v];toast(`${v} ${n.length}명을 저장했습니다.${o>0?` 중복되거나 이름이 아닌 항목 ${o}개는 뺐습니다.`:''}`);drawTeam()}catch(e){fail(e)}}
 const roleVal=u=>{const v=document.getElementById('r-'+u).value,o={rank:v.startsWith('v:')?'edit':v,name:S.joins[u].name};if(v.startsWith('v:'))o.vendor=v.slice(2);return o};
 async function team(x){const u=x.ok||x.off||x.reset,j=S.joins[u];if(!j)return;try{
  if(x.ok){const o=roleVal(u);if(o.rank==='own'&&!await ask('원청 관리자로 승인할까요?',`<p>${E(j.name)}님이 회원관리와 모든 계획서의 수정·삭제를 할 수 있게 됩니다.</p>`,[['취소',0],['승인',1,'main']]))return;await db.put({['members/'+u]:o,['joins/'+u+'/state']:null});toast(j.name+'님을 승인했습니다.')}
  else if(x.off){if(!await ask(S.mem[u]?'접속을 차단할까요?':'가입을 거절할까요?',`<p>${E(j.name)}님은 더 이상 접속할 수 없습니다. 이미 작성한 계획서와 서명은 그대로 남고, 나중에 다시 허용할 수 있습니다.</p>`,[['취소',0],[S.mem[u]?'차단':'거절',1,'danger']]))return;await db.put({['members/'+u]:null,['joins/'+u+'/state']:'off'});toast('처리했습니다.')}
  else{if(!await ask('비밀번호를 초기화할까요?',`<p>${E(j.name)}님은 지금 비밀번호로 접속할 수 없게 됩니다. <b>가입하기</b>에서 같은 휴대폰번호로 새 비밀번호를 정하면 승인 대기에 다시 나타납니다. 본인이 맞는지 확인하고 승인하세요.</p>`,[['취소',0],['초기화',1,'main']]))return;
-  const n=String(+await db.ver(j.phone)+1);await db.put({['members/'+u]:null,['joins/'+u]:null,['logins/'+j.phone]:n});toast('초기화했습니다. 본인에게 다시 가입하라고 알려 주세요.')}
+  const n=String(+await db.ver(j.phone)+1);await db.put({['members/'+u]:null,['joins/'+u]:null,['mysign/'+u]:null,['logins/'+j.phone]:n});toast('초기화했습니다. 본인에게 다시 가입하라고 알려 주세요.')}
 }catch(e){fail(e)}}
-async function myInfo(){const ph=S.joins[S.me.uid]?.phone||S.me.phone,a=await ask('내 정보',`<p><b>${E(S.me.name||'이름 없음')}</b><br>${E(roleOf(S.me))}<br>${E(ph?tel(ph):S.me.email||'')}</p>`,[...(DEMO?[]:[['로그아웃','out'],['비밀번호 변경','pw']]),['닫기',0,'main']]);
+async function myInfo(){const ph=S.joins[S.me.uid]?.phone||S.me.phone,a=await ask('내 정보',`<p><b>${E(S.me.name||'이름 없음')}</b><br>${E(roleOf(S.me))}<br>${E(ph?tel(ph):S.me.email||'')}</p>${S.me.rank==='view'?'':`<p><b>내 서명</b> ${S.sig?'':'등록되지 않음'}</p>${S.sig?`<img class="mysig" src="${E(S.sig)}" alt="등록된 내 서명">`:''}`}`,[...(DEMO?[]:[['로그아웃','out'],['비밀번호 변경','pw']]),...(S.me.rank==='view'?[]:[...(S.sig?[['서명 삭제','sd','danger']]:[]),[S.sig?'서명 변경':'서명 등록','sg']]),['닫기',0,'main']]);
+ if(a==='sd'){try{await keepSig(null);toast('등록된 서명을 삭제했습니다. 이미 서명한 계획서는 그대로입니다.')}catch(e){fail(e)}return}
+ if(a==='sg'){const n=S.me.name,v=await padDlg('내 서명 등록',(n?`<p><b>${E(n)}</b></p>`:'<input type="text" id="sn" maxlength="20" placeholder="본인 이름" aria-label="본인 이름">')+'<p class="info">등록한 서명은 본인이 로그인했을 때만 쓸 수 있습니다.</p>',[],n);if(!v)return;
+  try{if(!n&&S.me.rank==='own'){await db.put({['members/'+S.me.uid]:{rank:'own',name:v.n}});S.me.name=v.n}await keepSig(v.img);toast('서명을 등록했습니다. 서명 칸을 누르면 바로 들어갑니다.')}catch(e){fail(e)}return}
  if(a==='out')return leave(()=>firebase.auth().signOut());
  if(a!=='pw')return;
  const v=await ask('비밀번호 변경','<input type="password" id="p0" placeholder="지금 비밀번호" aria-label="지금 비밀번호" autocomplete="current-password"><input type="password" id="p1" placeholder="새 비밀번호 (6자 이상)" aria-label="새 비밀번호" autocomplete="new-password"><input type="password" id="p2" placeholder="새 비밀번호 확인" aria-label="새 비밀번호 확인" autocomplete="new-password">',[['취소',0],['변경',()=>{const[a,b,c]=['p0','p1','p2'].map(i=>$('#'+i).value);if(b.length<6){toast('새 비밀번호는 6자 이상이어야 합니다.',true);return}if(b!==c){toast('새 비밀번호가 서로 다릅니다.',true);return}return[a,b]},'main']]);
@@ -404,7 +426,7 @@ async function more(){const o=[['닫기',null],...(canDel(R)?[['삭제','del','d
 $('#main').addEventListener('input',e=>{const t=e.target,x=t.dataset;
  if(t.id==='fq'){S.fq=t.value.trim();drawList();return}
  if(!R)return;
- if(x.k){R.d[x.k]=t.value;if(t.tagName==='TEXTAREA')grow(t);touch()}
+ if(x.k){R.d[x.k]=t.value;if(x.k==='vendor')fillMen();if(t.tagName==='TEXTAREA')grow(t);touch()}
  else if(x.men){R.d.men[x.men]=t.value;touch()}else if(x.cap){R.d.caps[x.cap]=t.value;touch()}});
 $('#main').addEventListener('change',e=>{const t=e.target,x=t.dataset;
  if(t.id==='fm'){if(t.value){S.month=t.value;watch()}}else if(t.id==='fv'){S.fv=t.value;drawList()}
@@ -412,7 +434,7 @@ $('#main').addEventListener('change',e=>{const t=e.target,x=t.dataset;
  else if(x.ck){R.d.checks[x.ck]=t.checked?t.value:'';document.querySelectorAll(`[data-ck="${x.ck}"]`).forEach(o=>{if(o!==t)o.checked=false});touch()}
  else if(x.ph&&t.files[0])photo(+x.ph,t.files[0])});
 $('#main').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
- if(x.new)open({d:blank(x.new)});else if(x.ok||x.off||x.reset)team(x);else if(b.id==='load')load();else if(b.id==='moreB')more();
+ if(x.new)open({d:blank(x.new)});else if(x.ok||x.off||x.reset)team(x);else if(b.id==='load')load();else if(b.id==='moreB')more();else if(b.id==='pickM')pickMen();else if(x.wk!==undefined)editWk(x.wk);
  else if(x.open){const r=S.rows.find(r=>r.id===x.open);if(r)open({...r,d:structuredClone(r.d)})}
  else if(x.tab){tab=x.tab;draw();scrollTo(0,0)}else if(x.sig)sign(x.sig);
  else if(x.del){delete F['ph_'+x.del];dirtyF.add('ph_'+x.del);delete R.d.ph?.[x.del];touch();draw()}
@@ -425,10 +447,15 @@ addEventListener('beforeunload',e=>{if(dirty&&!DEMO)e.preventDefault()});
 /* ══════ 접속 ══════ */
 const show=v=>{for(const i of['auth','join','wait','main','top'])$('#'+i).hidden=!v.includes(i)};
 let tstop=null;
+/* 내 서명과 근로자 명단은 접속할 때 한 번 읽습니다 */
+async function extra(){const me=S.me,ok=()=>S.me===me||S.me?.uid===me.uid;
+ try{const v=await db.one('mysign/'+me.uid);if(ok())S.sig=v}catch(e){console.error(e)}
+ try{const v=me.vendor?{[vkey(me.vendor)]:await db.one('workers/'+vkey(me.vendor))}:await db.one('workers');if(ok()){S.wk={};for(const w of Object.values(v||{}))if(w)S.wk[w.v]=w.names.split('\n')}}catch(e){console.error(e)}
+ if(ok()&&R)fillMen()}
 function enter(me){const first=!S.me,ch=S.me&&(S.me.rank!==me.rank||S.me.vendor!==me.vendor);S.me=me;show(['main','top']);
  if(me.rank==='own'&&!tstop)tstop=db.team((m,j)=>{S.mem=m;S.joins=j;drawTeam()});if(me.rank!=='own'&&tstop){tstop();tstop=null}
- if(first||ch)showList()}
-const quit=()=>{stop&&stop();stop=null;tstop&&tstop();tstop=null;S.me=null;S.mem={};S.joins={};R=null;dirty=false;$('#main').innerHTML='';$('#print').innerHTML='';if($('#dlg').open)$('#dlg').close()};
+ if(first||ch){extra();showList()}}
+const quit=()=>{stop&&stop();stop=null;tstop&&tstop();tstop=null;S.me=null;S.sig=null;S.wk={};S.mem={};S.joins={};R=null;dirty=false;$('#main').innerHTML='';$('#print').innerHTML='';if($('#dlg').open)$('#dlg').close()};
 const err=(i,m)=>{const e=$(i);e.hidden=!m;e.textContent=m||''};
 const digits=s=>s.replace(/\D/g,''),mail=(p,v)=>p+'-'+v+'@'+C.firebase.authDomain;
 /* 가입 화면. half=계정은 만들어졌고 이름·업체만 남은 경우 */
@@ -439,6 +466,7 @@ $('#goJoin').onclick=()=>joinForm('',/@/.test($('#em').value)?'':digits($('#em')
 if(DEMO){$('#demo').hidden=false;$('#goLogin').onclick=()=>{};
  for(const[k,task,where,vendor]of[['high','(예시) 이동식 틀비계 조립','2구간 공동주택2',C.vendors?.[1]||'협력사'],['fire','(예시) 강관 용단','1구간 의료시설',C.vendors?.[1]||'협력사']]){const d=blank(k);Object.assign(d,{vendor,task,where});mem.plans['ex-'+k]={type:k,date:d.from,vendor,by:'demo',at:1,rev:1,done:false,doc:JSON.stringify(d)}}
  mem.members={demo:{rank:'own',name:'연습'},u2:{rank:'edit',vendor:C.vendors?.[1],name:'예시 소장'}};mem.joins={u1:{name:'예시 신청자',vendor:C.vendors?.[1],phone:'01000000001',at:1},u2:{name:'예시 소장',vendor:C.vendors?.[1],phone:'01000000002',at:1}};
+ {const v=C.vendors?.[1]||'협력사';mem.workers={[vkey(v)]:{v,names:'예시 김하나\n예시 이두리\n예시 박세찬'}}}
  enter({uid:'demo',rank:'own',name:'연습'})
 }else if(!window.firebase){show(['auth']);err('#aerr','인터넷 연결을 확인하고 새로고침하세요.')}
 else{firebase.initializeApp(C.firebase);const auth=firebase.auth();let off=null,joining=false,note=null;
