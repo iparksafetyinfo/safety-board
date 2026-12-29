@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#212121">
+<meta name="robots" content="noindex">
+<title>고소·화기·밀폐 작업계획서</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#212121;--sub:#5f6063;--line:#c9cacd;--bg:#e9eaec;--red:#d90f23;--ok:#00793f;--amber:#8a5200;--blue:#1f4e9c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans KR","Malgun Gothic",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:42px;padding:0 16px;border:1px solid #9b9ca0;background:#fff;border-radius:4px;font-weight:500}
+button.main{background:var(--ink);border-color:var(--ink);color:#fff}
+button.danger{color:var(--red);border-color:var(--red)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #2f7de1;outline-offset:1px}
+.top{background:var(--ink);color:#fff;display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding:12px max(16px,calc((100% - 1180px)/2))}
+.top img{height:20px;max-width:46vw;object-fit:contain;object-position:left}
+.top b{font-size:17px}.top span{margin-left:auto;font-size:13px;color:#d5d6d8}
+.top button,.top a{min-height:36px;background:none;color:#fff;border:1px solid #77787b;border-radius:4px;padding:0 12px;font-size:13px;text-decoration:none;display:inline-flex;align-items:center}
+.demo{background:#ffe27a;color:#3b2b00;text-align:center;padding:8px 16px;font-weight:500}
+main{max-width:1180px;margin:0 auto;padding:22px 16px 90px}
+/* 로그인 */
+.auth{max-width:380px;margin:9vh auto;background:#fff;padding:32px 28px;border-radius:6px}
+.auth img{width:210px;display:block;margin-bottom:22px}.auth h1{font-size:22px;margin:0 0 18px}
+.auth input{width:100%;height:46px;margin-bottom:10px;padding:0 12px;border:1px solid #9b9ca0;border-radius:4px;font-size:16px}
+.auth button{width:100%;margin-top:4px}.err{color:var(--red);margin:6px 0}
+/* 목록 */
+.new{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.new button{min-height:84px;background:var(--ink);color:#fff;border:0;font-size:19px;font-weight:700;text-align:left;padding:0 22px}
+.new small{display:block;font-weight:400;font-size:13px;color:#cfd0d2}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.bar input,.bar select{height:42px;border:1px solid #9b9ca0;border-radius:4px;background:#fff;padding:0 10px;font-size:15px}
+.bar .q{flex:1 1 180px}
+.list{background:#fff;border-radius:6px;overflow:hidden}
+.li{display:grid;grid-template-columns:100px 50px 130px 1fr 240px 84px;gap:12px;align-items:center;width:100%;border:0;border-bottom:1px solid #e2e3e5;border-radius:0;text-align:left;padding:12px 16px;font-weight:400;min-height:56px;background:#fff}
+.li:hover{background:#f5f6f7}.li b{font-weight:700}.li .m{color:var(--sub);font-size:13px}
+.bad{color:var(--red);font-weight:700}
+.st{justify-self:end;font-size:13px;font-weight:700;padding:3px 9px;border-radius:3px;background:#e4e5e7}
+.st.done{background:#d9efe3;color:#005a2e}
+.empty{padding:48px 20px;text-align:center;color:var(--sub)}
+/* 편집 도구 */
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;align-items:center}
+.tabs{display:flex;gap:6px;margin-right:auto}.tabs button{padding:0 14px}.tabs .on{background:var(--ink);color:#fff}
+.info{margin:0 0 12px;color:var(--sub);font-size:14px}.info.warn{color:var(--amber);font-weight:500}
+/* ── 양식 ── */
+.sheet{background:#fff;width:210mm;max-width:100%;margin:0 auto;padding:10mm 9mm;font-size:12.5px;line-height:1.4}
+.hd{display:grid;grid-template-columns:120px 1fr 120px;align-items:center;border-bottom:1px solid #b9babd;padding-bottom:9px;margin-bottom:10px}
+.hd img{width:118px}.hd h2{margin:0;text-align:center;font-size:25px;font-weight:500;letter-spacing:-.02em}
+.g{display:grid;border:1.5px solid #77787b;border-bottom-width:.5px;border-right-width:.5px;margin-bottom:4px}
+.g>*{border-right:1px solid #a4a5a8;border-bottom:1px solid #a4a5a8}
+.g4{grid-template-columns:17.5% 32.5% 18.5% 31.5%}.g2{grid-template-columns:17.5% 1fr}
+.l{background:#d9d9d9;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5px 4px;min-height:38px}
+.l small{font-weight:400;font-size:10.5px}
+.v{display:flex;align-items:center;position:relative}
+.v input,.v textarea,.v select{width:100%;border:0;background:#fffbea;padding:6px 8px;height:100%;min-height:36px;border-radius:0;resize:none;display:block}
+.v p{margin:0;padding:6px 8px;white-space:pre-wrap;overflow-wrap:anywhere;width:100%}
+.v textarea{align-self:flex-start;overflow:hidden}
+.v .dt{display:flex;width:100%;height:100%;align-items:center}.v .dt input{padding:6px 3px}
+.work{min-height:128px;align-items:stretch}
+.men{display:grid;grid-template-columns:repeat(4,1fr)}
+.men>div{border-right:1px solid #a4a5a8;border-bottom:1px solid #a4a5a8;padding:3px 6px;font-size:11px;min-height:44px}
+.men>div:nth-child(4n){border-right:0}.men>div:nth-child(n+5){border-bottom:0}
+.men input{width:100%;border:0;background:#fffbea;height:26px;padding:0 4px;font-size:13px}.men b{font-weight:500;font-size:13px;display:block}
+.sg{width:100%;height:100%;min-height:40px;border:0;border-radius:0;background:#fffbea;padding:2px 8px;display:flex;align-items:center;justify-content:space-between;gap:4px;font-weight:400;text-align:left}
+.sg i{font-style:normal;color:#55565a;font-size:11px;white-space:nowrap}.sg img{height:34px;max-width:60%;object-fit:contain}
+.sg.old{box-shadow:inset 0 0 0 2px #d68a00}
+div.sg{background:none}
+.ttl{grid-column:1/-1;background:#bfbfbf;text-align:center;font-weight:700;padding:7px}
+.g3{grid-template-columns:23.5% 1fr 20%}.g3 .c{padding:4px 7px;white-space:pre-line;display:flex;align-items:center;min-height:36px}
+.fault{grid-template-columns:23.5% 1fr}.fault .v{min-height:54px;align-items:stretch}
+.appr{grid-template-columns:repeat(5,8.2% 11.8%)}.appr .l{font-size:10.5px;font-weight:400;padding:3px 1px}
+.work,.fault .v{background:#fffbea}@media print{.work,.fault .v{background:none}}
+.appr .sg{padding:2px 4px;font-size:11px;flex-wrap:wrap;justify-content:flex-end;min-height:44px}.appr .sg img{height:24px;max-width:100%}.appr .sg span{flex:1 0 100%}
+/* 체크리스트 */
+.ch{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.1fr;gap:4px;border:1px solid #a4a5a8;padding:6px 8px;margin-bottom:4px}
+.ck{grid-template-columns:4% 16.5% 1fr 7% 7% 8%}
+.ck>*{display:flex;align-items:center;justify-content:center;text-align:center;padding:5px 3px}
+.ck .h{background:#e3e9f4;color:#1f3f7a;font-weight:700;min-height:36px}.ck .o{background:#d6e8f8}.ck .h.o{color:var(--ink)}
+.ck .t{justify-content:flex-start;text-align:left;white-space:pre-line;padding:5px 7px;font-size:12px}.ck .b{font-weight:500;white-space:pre-line;font-size:11.5px}
+.ck label{cursor:pointer;min-height:44px}.ck input{width:20px;height:20px;margin:0;accent-color:var(--ink)}
+.ck label:has(:checked){background:#9fcbf0}.ck label.no:has(:checked){background:#ffc9ce}
+.ck label em{display:none;font-style:normal}
+.box{font-size:16px}
+/* 사진 */
+.ph{display:grid;grid-template-columns:1fr 1fr;border:1px solid #77787b;margin-bottom:12px}
+.ph>div{border-right:1px solid #77787b}.ph>div:last-child{border-right:0}
+.pic{height:66mm;padding:2.5mm;display:flex;align-items:center;justify-content:center;position:relative}
+.pic img{width:100%;height:100%;object-fit:contain}
+.pic label{width:100%;height:100%;border:2px dashed #a4a5a8;display:grid;place-content:center;text-align:center;cursor:pointer;color:var(--sub);background:#fffbea}
+.pic label:focus-within{outline:3px solid #2f7de1}.pic input{position:absolute;opacity:0;width:1px;height:1px}
+.pic button{position:absolute;right:4mm;top:4mm;min-height:36px;padding:0 10px}
+.cap{background:#b4c7e7;border-top:1px solid #77787b;min-height:36px;display:flex;align-items:center;justify-content:center;font-size:15px;text-align:center}
+.cap input{width:100%;height:40px;border:0;background:none;text-align:center;font-size:15px}
+/* 대화상자 */
+dialog{border:0;border-radius:6px;padding:22px;width:min(520px,94vw);color:var(--ink)}dialog::backdrop{background:#0008}
+dialog h3{margin:0 0 10px;font-size:18px}dialog .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+dialog ul{margin:0;padding-left:20px}dialog input[type=text]{width:100%;height:46px;border:1px solid #9b9ca0;border-radius:4px;padding:0 12px;font-size:16px;margin-bottom:10px}
+dialog label.pick{display:flex;gap:10px;align-items:center;min-height:44px}dialog label.pick input{width:20px;height:20px}
+canvas{width:100%;height:190px;border:1px solid #9b9ca0;touch-action:none;display:block;background:#fff}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:4px;z-index:50;max-width:92vw}
+#toast.bad{background:var(--red);color:#fff}
+#print{display:none}
+@media screen and (max-width:760px){
+ .new{gap:6px}.new button{padding:0 10px;font-size:15px;min-height:70px}.new small{display:none}
+ .li{grid-template-columns:auto auto 1fr auto;gap:2px 10px}.li .w{grid-column:1/-1;order:5}.li .m.k{grid-column:1/-1;order:6}
+ .hd h2{font-size:17px;word-break:keep-all}.new button{word-break:keep-all}.v .dt{flex-wrap:wrap;padding-left:4px}.v .dt input{flex:1 1 100%;height:44px}.pic label{font-size:12px}
+ .top span{display:none}.top button{margin-left:auto}
+ .sheet{padding:14px 10px;font-size:14px}.hd{grid-template-columns:86px 1fr}.hd img{width:80px}.hd h2{font-size:19px;text-align:right}.hd>:last-child:not(h2){display:none}
+ .g4{grid-template-columns:104px 1fr}.g2{grid-template-columns:1fr}.g2 .l br{display:none}
+ .v input,.v textarea,.men input{font-size:16px;min-height:44px}.men{grid-template-columns:1fr 1fr}.men>div,.men>div:nth-child(n+5){border-bottom:1px solid #a4a5a8}.men>div:nth-child(2n){border-right:0}
+ .g3{grid-template-columns:1fr auto}.g3 .l{grid-column:1/-1}.g3 .c{font-size:13px}.fault{grid-template-columns:1fr}
+ .appr{grid-template-columns:104px 1fr}.appr .l,.appr .sg{font-size:14px}.appr .sg{flex-wrap:nowrap;justify-content:space-between}.appr .sg span{flex:0 1 auto}
+ .ch{grid-template-columns:1fr}
+ .ck{grid-template-columns:34px 1fr 1fr}.ck .h{display:none}.ck .b{grid-column:2/-1;justify-content:flex-start;text-align:left;font-size:14px;white-space:normal}.ck .t{grid-column:1/-1;font-size:14px}
+ .ck label{gap:6px;font-size:13px;white-space:nowrap}.ck{grid-template-columns:1fr 1fr 1fr}.ck .n{grid-column:1/2}.ck label em{display:inline}
+ .pic{height:52vw}.cap input{font-size:16px}
+ .tools button{padding:0 11px;font-size:14px}
+}
+@page{size:A4 portrait;margin:9mm 9mm}
+@media print{
+ body{background:#fff}body>*:not(#print){display:none!important}
+ #print{display:block}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sheet{width:100%;padding:0;break-after:page}.sheet:last-child{break-after:auto}
+ .plan{min-height:276mm;display:flex;flex-direction:column}.plan .gwork{flex:1}
+ .g,.ph,.ck>*{break-inside:avoid}.ck{break-inside:auto}.gwork{break-inside:auto!important}
+ .pic{height:72mm}
+ .ck>*,.ck .t{padding-top:3px;padding-bottom:3px}
+}
+</style>
+</head>
+<body>
+<header class="top" id="top" hidden><img src="./ci-light.png" alt="HDC현대산업개발"><b>고소·화기·밀폐 작업계획서</b><span id="who"></span><a href="./index.html">상황판</a><button id="out">로그아웃</button></header>
+<div class="demo" id="demo" hidden>연습 화면입니다. 입력한 내용은 저장되지 않고, 새로고침하면 사라집니다.</div>
+<form class="auth" id="auth" hidden>
+  <img src="./ci-dark.png" alt="HDC현대산업개발"><h1>고소·화기·밀폐 작업계획서</h1>
+  <input type="email" id="em" placeholder="이메일" aria-label="이메일" autocomplete="username" required>
+  <input type="password" id="pw" placeholder="비밀번호" aria-label="비밀번호" autocomplete="current-password" required>
+  <p class="err" id="aerr" role="alert" hidden></p><button class="main">접속</button>
+  <p class="info" style="margin:14px 0 0">현장 상황판과 같은 계정을 사용합니다.</p>
+</form>
+<div class="auth" id="wait" hidden><h1>접속 권한 대기</h1><p>계정은 확인되었지만 아직 권한이 없습니다. 원청 안전관리자에게 상황판 [인원] 메뉴에서 권한 지정을 요청하세요.</p><button id="wout">다른 계정으로 접속</button></div>
+<main id="main" hidden></main>
+<div id="print"></div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script src="./field.config.js?v=202609210200"></script>
+<script>
+{
+/* ══════ 본사 양식 (2026-H0227-041451 첨부) ══════ 문구를 고칠 때는 여기만 고칩니다.
+   법령 문구는 산업안전보건기준에 관한 규칙(시행 2026. 3. 2.) 원문과 대조해 본사 양식의 오류를 바로잡은 것입니다. */
+const TYPES={
+ high:{name:'고소',plan:'고소작업계획서',check:'고소작업 체크리스트',photo:'고소작업 이행 확인 사진대지',second:['관리감독자','(협력회사)'],men:1,
+  eg:['외부로프 접촉부 쓸림방지조치','하부 출입통제조치'],
+  focus:[['작업발판 설치','추락 위험이 있는 장소에는 추락을 방지하기 위해 작업발판,\n추락방호망 또는 이동식 사다리를 설치','규칙 제42조'],['개구부 방호 조치','추락 위험이 있는 장소에는 안전난간 또는 덮개 등의 방호 조치를\n충분한 강도를 가진 구조로 설치','규칙 제43조'],['안전대 부착설비','추락위험 장소에서 안전대 사용 시 부착설비·지지·이동 중 연결 확인','규칙 제44조'],['승강설비 설치','높이 또는 깊이가 2미터를 초과하는 장소에서 작업하는 경우\n근로자가 안전하게 승강하기 위한 설비를 설치','규칙 제46조'],['구명구','수상 작업 등으로 근로자가 물에 빠질 위험이 있는 경우 작업 장소에\n구명을 위한 배 또는 구명장구(救命裝具)의 비치','규칙 제47조'],['울타리 설치','굴러 떨어져 화상·질식 등의 위험이 있는 케틀, 호퍼, 피트 등에\n높이 90센티미터 이상의 울타리를 설치','규칙 제48조'],['조명의 유지','높이 2미터 이상에서 작업을 하는 경우 그 작업을 안전하게 하는 데에\n필요한 조명을 유지','규칙 제49조']],
+  checks:[[1,'제42조','작업발판 설치','근로자가 추락하거나 넘어질 위험이 있는 장소에서 근로자가 위험할 경우 비계 조립 등의 방법으로 작업발판을 설치해야 한다.'],[2,'제42조','추락방호망 설치','작업발판을 설치하기 곤란한 경우 추락방호망을 설치해야 한다.\n(추락방호망을 설치하기 곤란한 경우 안전대를 착용하도록 하는 등 추락위험을 방지하기 위해 필요한 조치를 해야 한다)'],[3,'제42조','이동식 사다리 설치','작업발판 및 추락방호망을 설치하기 곤란한 경우 3개 이상의 버팀대를 가지고 지면으로부터 안정적으로 세울 수 있는 구조를 갖춘 이동식 사다리를 사용하여 작업을 하게 할 수 있다.'],[4,'제43조','개구부 방호 조치','근로자가 추락할 위험이 있는 장소에는 안전난간, 울타리, 수직형 추락방망 또는 덮개 등의 방호 조치를 충분한 강도를 가진 구조로 튼튼하게 설치해야 한다.'],[5,'제44조','안전대 부착설비','추락할 위험이 있는 높이 2미터 이상의 장소에서 근로자에게 안전대를 착용시킨 경우 안전대 부착설비를 설치해야 한다.'],[6,'제45조','지붕 상부 위험방지','근로자가 지붕 위에서 작업을 할 때에 추락하거나 넘어질 위험이 있는 경우 다음 조치를 해야 한다.\n①지붕 가장자리에 안전난간 설치\n②채광창에 견고한 구조의 덮개 설치\n③슬레이트 등 강도가 약한 지붕에 폭 30cm 이상의 발판 설치\n(안전난간 설치가 곤란한 경우 추락방호망 설치, 추락방호망도 곤란한 경우 안전대 착용 등 필요한 조치)'],[7,'제46조','승강설비의 설치','높이 또는 깊이가 2미터를 초과하는 장소에서 작업하는 경우 해당 근로자가 안전하게 승강하기 위한 설비를 설치해야 한다.'],[8,'제47조','구명구 설치','수상 또는 선박건조 작업에 종사하는 근로자가 물에 빠지는 등 위험이 있는 경우 해당 장소에 구명용 배 또는 구명장구 비치 등을 해야 한다.'],[9,'제48조','울타리 설치','작업 중 또는 통행 시 굴러 떨어짐으로 인하여 근로자가 화상·질식 등의 위험에 처할 우려가 있는 케틀, 호퍼, 피트 등이 있는 경우 필요한 장소에 높이 90센티미터 이상의 울타리를 설치해야 한다.'],[10,'제49조','조명의 유지','근로자가 높이 2미터 이상에서 작업을 하는 경우 그 작업을 안전하게 하는 데에 필요한 조명을 유지해야 한다.']]},
+ fire:{name:'화기',plan:'화기작업계획서',check:'화기작업 체크리스트',photo:'화기작업 이행 확인 사진대지',second:['화재감시자',''],men:8,
+  eg:['가스용기 고정, 열원 격리 확인','불티비산방지포 설치'],
+  focus:[['화재위험작업시 필요사항\n작업장소 게시','작업 시작부터 종료까지 작업내용, 작업일시, 안전점검 및 조치에\n관한 사항 등을 작업장소에 서면 게시','규칙 제241조'],['화재감시자 배치','용접ㆍ용단 작업 등 화기작업시 화재감시자를 지정하여 배치','규칙 제241조의 2'],['화기사용 금지','화재 또는 폭발의 위험이 있는 장소에서 화재 위험이 있는 물질을\n취급하는 경우에는 화기 사용을 금지','규칙 제242조'],['소화설비','화재를 예방하기에 적합한 소화설비를 설치','규칙 제243조'],['방화조치','화재를 일으킬 위험이 있는 설비 및 건축물과 그 밖에 인화성 액체와의 사이에는 방호조치','규칙 제244조'],['화기사용 장소의 화재방지','화기를 사용하는 장소에 화재예방에 필요한 설비를 해야 하며\n화기 취급자는 불티가 남지 않도록 뒤처리 조치','규칙 제245조'],['소각장','소각장을 설치하는 경우 화재가 번질 위험이 없는 위치에 설치,\n불연성 재료로 설치','규칙 제246조']],
+  checks:[[1,'제241조','화재위험작업시\n준수사항','가연성물질이 있는 장소에서 화재위험작업을 하는 경우 화재예방에 필요한 사항을 준수해야 한다.\n1.작업 준비 및 작업 절차 수립\n2.작업장 내 위험물의 사용ㆍ보관 현황 파악\n3.화기작업에 따른 인근 가연성물질에 대한 방호조치 및 소화기구 비치\n4.비산방지조치 실시(용접불티 비산방지덮개, 용접방화포 등)\n   ※ 용접방화포는 「소방시설법」에 따른 성능인증품 사용\n5.환기 실시(인화성 액체의 증기, 인화성 가스의 잔류 방지)\n6.작업근로자에 대한 화재예방 및 피난교육 등 비상조치\n화재위험작업이 시작되는 시점부터 종료 될 때까지 해당 작업장소에 작업내용, 작업일시, 안전점검 및 조치에 관한 사항 등을 서면 게시하여야 한다.(다만 동일 장소에서 상시, 반복시 생략 가능)'],[2,'제241조의2','화재감시자','다음 각 호의 어느 하나에 해당하는 장소에서 용접ㆍ용단 작업을 하는 경우 화재감시자를 지정하여 배치해야 한다.\n①작업반경 11미터 이내에 건물구조 자체나 내부에 가연성물질이 있는 장소\n②작업반경 11미터 이내의 바닥 하부에 가연성물질이 11미터 이상 떨어져 있지만 불꽃에 의해 쉽게 발화될 우려가 있는 장소\n③가연성물질이 금속으로 된 칸막이ㆍ벽ㆍ천장 또는 지붕의 반대쪽 면에 인접해 있어 열전도나 열복사에 의해 발화될 우려가 있는 장소'],[3,'제242조','화기사용 금지','화재 또는 폭발의 위험이 있는 장소에서 화재 위험이 있는 물질을 취급하는 경우에는 화기의 사용을 금지해야 한다.\n1.제236조 제1항에 따른 물질\n  - 합성섬유, 합성수지, 면, 양모, 천조각, 톱밥, 짚, 종이류 또는 인화성이 있는 액체\n2.별표1 제1호, 제2호, 제5호에 따른 위험물질\n  ①제1호 위험물질(폭발성 물질 및 유기과산화물)\n  ②제2호 위험물질(물반응성 물질 및 인화성 고체)\n  ③제5호 위험물질(인화성가스)'],[4,'제243조','소화설비','건축물, 화학설비 또는 위험물 건조설비가 있는 장소, 그 밖에 폭발이나 화재의 원인이 될 우려가 있는 물질을 취급하는 장소에는 폭발이나 화재를 예방하기에 적합한 소화설비를 설치해야 한다.'],[5,'제244조','방화조치','화로, 가열로, 가열장치, 소각로, 철제굴뚝, 그 밖에 화재를 일으킬 위험이 있는 설비 및 건축물과 그 밖에 인화성 액체와의 사이에는 방화에 필요한 안전거리를 유지하거나 불연성 물체를 차열(遮熱)재료로 하여 방호해야 한다.'],[6,'제245조','화기사용 장소의\n화재방지','흡연장소, 난로 등 화기를 사용하는 장소에 화재예방에 필요한 설비를 해야 하며 화기 취급자는 불티가 남지 않도록 뒤처리를 확실하게 해야 한다.'],[7,'제246조','소각장','소각장을 설치하는 경우 화재가 번질 위험이 없는 위치에 설치하거나 불연성 재료로 설치해야 한다.']]},
+ conf:{name:'밀폐',plan:'밀폐공간작업계획서',check:'밀폐공간작업 체크리스트',photo:'밀폐공간작업 이행 확인 사진대지',second:['감시인',''],men:8,
+  eg:['밀폐공간작업 전 가스농도 측정','밀폐공간작업 전 구조용 삼각대 설치'],
+  focus:[['밀폐공간 작업 프로그램\n수립·시행','밀폐공간 위치·유해위험요인·관리방안·확인절차·교육훈련 포함','규칙 제619조'],['작업내용 게시','작업·작업자 정보, 산소·유해가스 측정결과, 보호구, 비상연락체계\n등을 작업 종료 시까지 작업장 출입구에 게시','규칙 제619조'],['가스측정·기록','측정·평가 지식과 실무경험이 있는 사람 지정, 작업 전 측정·평가\n및 결과 기록(3년간 보존)','규칙 제619조의 2'],['환기 유지','작업 시작 전과 작업 중 적정공기 유지 환기','규칙 제620조'],['인원 점검','입장·퇴장 때마다 인원 점검','규칙 제621조'],['출입통제','관계 근로자 외 출입금지 및 출입금지 표지 게시','규칙 제622조'],['감시인 배치','작업 중 외부 감시인 배치 및 내부와 상시 연락설비 유지,\n이상 시 지체 없이 119 신고','규칙 제623조'],['대피용 기구 비치','비상시에 근로자를 피난시키거나 구출하기 위하여 필요한 기구를\n비치(공기호흡기 또는 송기마스크, 사다리 및 섬유로프 등)','규칙 제625조']],
+  checks:[[1,'제619조','밀폐공간 작업\n프로그램 수립·시행','밀폐공간에서 근로자가 작업을 하는 경우 밀폐공간 작업 프로그램을 수립하여 시행해야 한다.'],[2,'제619조','작업장 게시','작업을 시작하기 전에 다음 사항을 확인하고, 밀폐공간에서의 작업이 종료될 때까지 해당 작업장 출입구에 게시해야 한다.\n①작업 일시, 기간, 장소 및 내용 등 작업 정보\n②관리감독자, 근로자, 감시인 등 작업자 정보\n③산소 및 유해가스 농도의 측정결과 및 후속조치 사항\n④불활성가스 또는 유해가스의 누출·유입·발생 가능성 검토 및 후속조치 사항\n⑤작업 시 착용하여야 할 보호구의 종류\n⑥비상연락체계'],[3,'제619조의2','산소 및 유해가스\n농도의 측정 및 기록','작업을 시작(일시 중단 후 다시 시작하는 경우 포함)하기 전에 산소 및 유해가스 농도의 측정 및 평가에 관한 지식과 실무경험이 있는 사람을 지정하여 측정장비를 지급하고, 농도를 측정하여 적정공기가 유지되고 있는지를 평가하도록 해야 한다.\n측정자에 대하여 작업 전에 다음 사항의 숙지여부를 확인하고 필요한 교육을 실시해야 한다.\n①밀폐공간의 위험성\n②측정장비의 이상 유무 확인 및 조작 방법\n③밀폐공간 내에서의 산소 및 유해가스 농도 측정방법\n④적정공기의 기준과 평가 방법\n측정·평가한 사람의 성명, 일시·장소 및 그 결과를 기록하여 3년간 보존해야 한다.'],[4,'제620조','환기 등','밀폐공간에서 작업을 하는 경우에 작업을 시작하기 전과 작업 중에 해당 작업장을 적정공기 상태가 유지되도록 환기해야 한다.'],[5,'제621조','인원의 점검','근로자가 밀폐공간에서 작업을 하는 경우에 그 장소에 근로자를 입장시킬 때와 퇴장시킬 때마다 인원을 점검해야 한다.'],[6,'제622조','출입의 금지','밀폐공간에는 관계 근로자가 아닌 사람의 출입을 금지하고, 출입금지 표지를 밀폐공간 근처의 보기 쉬운 장소에 게시해야 한다.'],[7,'제623조','감시인의 배치','①밀폐공간에서 작업을 하는 동안 작업상황을 감시할 수 있는 감시인을 지정하여 밀폐공간 외부에 배치해야 한다.\n②감시인은 이상이 있을 경우 지체 없이 관할 소방관서(119)에 신고하고, 적절한 조치를 한 후 즉시 사업주 및 관리감독자에게 알려야 한다.\n③작업을 하는 동안 작업장과 외부의 감시인 간에 항상 연락을 취할 수 있는 설비를 설치해야 한다.'],[8,'제624조','안전대 등','①근로자가 산소결핍이나 유해가스로 인하여 추락할 우려가 있는 경우 안전대나 구명밧줄, 공기호흡기 또는 송기마스크를 지급하여 착용하도록 해야 한다.\n②안전대나 구명밧줄을 착용하도록 하는 경우에 이를 안전하게 착용할 수 있는 설비 등을 설치해야 한다.'],[9,'제625조','대피용 기구 비치','공기호흡기 또는 송기마스크, 사다리 및 섬유로프 등 비상시에 근로자를 피난시키거나 구출하기 위하여 필요한 기구를 갖추어 두어야 한다.'],[10,'제626조','상시 가동되는\n급·배기 환기장치를\n설치한 경우의 특례','상시환기장치를 24시간 작동하여 특례를 적용하는 경우\n①환기장치의 작동 및 사용상태와 적정공기 유지상태를 월 1회 이상 정기적으로 점검하고, 이상 발견 시 즉시 필요한 조치를 해야 한다.\n②점검결과를 해당 밀폐공간의 출입구에 상시 게시해야 한다.\n(특례를 적용하지 않는 경우 「해당없음」)']]}
+};
+const APPR=[['a1','협력회사\n소장'],['a2','공사담당'],['a3','(공종)\n책임자'],['a4','안전보건\n책임자'],['a5','현장소장']];
+const OPT=['적합','부적합','해당없음'],NUM='①②③④⑤⑥⑦⑧';
+
+const C=window.FIELD||{field:{code:'DEMO',name:'',},vendors:[],roles:{}},$=s=>document.querySelector(s);
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const DEMO=new URLSearchParams(location.search).has('demo');
+const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const S={me:null,rows:[],month:day().slice(0,7),ft:'',fv:'',fq:''};
+let R=null,F={},tab='plan',dirty=false,dirtyF=new Set(),stop=null,busy=false;
+
+/* ══════ 저장소 ══════ */
+const mem={plans:{},files:{}};
+const root=()=>'field/'+C.field.code,ref=p=>firebase.database().ref(root()+'/'+p);
+const db={
+ watch(m,cb,err){
+  if(DEMO){const f=()=>cb(Object.fromEntries(Object.entries(mem.plans).filter(([,v])=>v.date.startsWith(m))));db.ping=f;f();return()=>{}}
+  const q=ref('plans').orderByChild('date').startAt(m+'-01').endAt(m+'-31'),h=q.on('value',s=>cb(s.val()||{}),err);return()=>q.off('value',h)},
+ async plan(id){return DEMO?mem.plans[id]||null:(await ref('plans/'+id).get()).val()},
+ async files(id){return DEMO?{...mem.files[id]}:(await ref('planFiles/'+id).get()).val()||{}},
+ id(){return DEMO?'d'+Date.now():ref('plans').push().key},
+ async setPlan(id,v){if(DEMO){v?mem.plans[id]=v:delete mem.plans[id];db.ping&&db.ping()}else await ref('plans/'+id).set(v)},
+ async setFile(id,k,v){if(DEMO){(mem.files[id]??={});v?mem.files[id][k]=v:delete mem.files[id][k]}else await ref('planFiles/'+id+'/'+k).set(v)},
+ async dropFiles(id){if(DEMO)delete mem.files[id];else await ref('planFiles/'+id).remove()}
+};
+
+/* ══════ 공통 ══════ */
+let tt;const toast=(m,bad)=>{const t=$('#toast');t.textContent=m;t.className=bad?'bad':'';t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,bad?6000:2600)};
+const fail=e=>{console.error(e);toast(/permission/i.test(e?.code+e?.message)?'권한이 없어 처리하지 못했습니다.':'처리하지 못했습니다. 인터넷 연결을 확인하고 다시 시도하세요.',true)};
+const ask=(title,body,btns)=>new Promise(res=>{const d=$('#dlg');d.innerHTML=`<h3>${E(title)}</h3>${body}<div class="row">${btns.map((b,i)=>`<button type="button" class="${b[2]||''}" data-i="${i}">${E(b[0])}</button>`).join('')}</div>`;
+ let v=null;d.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{v=btns[b.dataset.i][1];if(typeof v==='function'){v=v();if(v===undefined)return}d.close()});d.onclose=()=>res(v);d.showModal()});
+const blank=type=>({type,site:C.field.name,made:day(),vendor:S.me?.rank==='edit'&&S.me.vendor||'',from:day(),to:'',task:'',where:'',menText:'',men:Array(8).fill(''),work:'',fault:'',checks:TYPES[type].checks.map(()=>''),signs:{},caps:Array(6).fill('')});
+/* 서명한 뒤 계획 내용이 바뀌었는지 비교하기 위한 값 */
+const mark=d=>{let h=0;for(const c of JSON.stringify([d.site,d.vendor,d.from,d.to,d.task,d.where,d.menText,d.men,d.work]))h=h*31+c.charCodeAt()|0;return h};
+const canEdit=r=>S.me.rank==='own'||S.me.rank==='edit'&&(!r.id||r.by===S.me.uid&&!r.done);
+const dates=d=>d.from?(d.from.replaceAll('-','.')+(d.to&&d.to!==d.from?' ~ '+d.to.replaceAll('-','.'):'')):'';
+const nPhoto=d=>d.nph||0,signed=d=>Object.keys(d.signs||{}).length;
+
+/* ══════ 양식 그리기 (화면 입력용 ed=true / 출력용 ed=false) ══════ */
+const hd=t=>`<div class="hd"><img src="./ci-dark.png" alt="HDC현대산업개발"><h2>${t}</h2><span></span></div>`;
+const L=(t,s,br)=>`<div class="l"><span>${E(t).replace(/\n/g,'<br>')}</span>${s?`<small>${s}</small>`:''}</div>`;
+function sig(k,label,ed){const s=R.d.signs[k],im=F['sig_'+k],inner=`<span>${E(s?.name||'')}</span>${im?`<img src="${E(im)}" alt="서명">`:`<i>(${label})</i>`}`;
+ return ed?`<button type="button" class="sg${s&&s.h!==mark(R.d)?' old':''}" data-sig="${k}" title="눌러서 서명">${inner}</button>`:`<div class="sg">${inner}</div>`}
+function planSheet(ed){const d=R.d,T=TYPES[d.type];
+ const f=(k,o='')=>ed?`<div class="v"><input data-k="${k}" id="f-${k}" value="${E(d[k])}" ${o}></div>`:`<div class="v"><p>${E(k==='made'?d[k].replaceAll('-','.'):d[k])}</p></div>`;
+ const ta=k=>ed?`<textarea data-k="${k}" id="f-${k}" aria-label="${k==='work'?'세부작업내용':'부적정 조치사항'}">${E(d[k])}</textarea>`:`<p>${E(d[k])}</p>`;
+ const lock=S.me?.rank==='edit'&&S.me.vendor?'readonly':'list="vendors"';
+ return `<section class="sheet plan">${hd(T.plan)}
+ <div class="g g4">${L('현장명')}${f('site','aria-label="현장명"')}${L('작성일자')}${f('made','type="date" aria-label="작성일자"')}</div>
+ <div class="g g4">${L('협력회사명')}${f('vendor',lock+' aria-label="협력회사명"')}${L('작업일자')}${ed?`<div class="v"><div class="dt"><input type="date" data-k="from" id="f-from" value="${E(d.from)}" aria-label="작업 시작일">~<input type="date" data-k="to" id="f-to" value="${E(d.to)}" aria-label="작업 종료일(하루면 비움)"></div></div>`:`<div class="v"><p>${E(dates(d))}</p></div>`}
+ ${L('주요 작업내용')}${f('task','aria-label="주요 작업내용"')}${L('작업위치')}${f('where','list="wheres" aria-label="작업위치"')}</div>
+ <div class="g g4">${L('관리감독자','(당사)')}<div class="v">${sig('s1','인',ed)}</div>${L(...T.second)}<div class="v">${sig('s2','인',ed)}</div></div>
+ <div class="g g2">${L('작업인원')}${T.men===1?f('menText','aria-label="작업인원"'):`<div class="men">${d.men.map((m,i)=>`<div>${NUM[i]} 성명${ed?`<input data-men="${i}" id="m-${i}" value="${E(m)}" aria-label="작업인원 ${i+1}">`:`<b>${E(m)}</b>`}</div>`).join('')}</div>`}</div>
+ <div class="g g2 gwork"><div class="l"><span>세부작업내용</span><span style="font-weight:500">(작업순서 및<br> 세부 작업방법)</span></div><div class="v work">${ta('work')}</div></div>
+ <div class="g g3"><div class="ttl">중점 안전관리사항</div>${T.focus.map(r=>L(r[0])+`<div class="c">${E(r[1])}</div><div class="c">${r[2]}</div>`).join('')}</div>
+ <div class="g fault">${L('부적정 조치사항 /\n재확인 결과')}<div class="v">${ta('fault')}</div></div>
+ <div class="g appr">${APPR.map(a=>L(a[1])+`<div class="v">${sig(a[0],'서명',ed)}</div>`).join('')}</div></section>`}
+function checkSheet(ed){const d=R.d,T=TYPES[d.type];
+ return `<section class="sheet">${hd(T.check)}<div class="ch"><span>현장 : ${E(d.site)}</span><span>협력회사 : ${E(d.vendor)}</span><span>작업일자 : ${E(dates(d))}</span><span>작업위치 : ${E(d.where)}</span></div>
+ <div class="g ck"><div class="h">No</div><div class="h">법적 근거</div><div class="h">확인 내용</div>${OPT.map(o=>`<div class="h o">${o}</div>`).join('')}
+ ${T.checks.map((c,i)=>`<div class="n">${c[0]}</div><div class="b">기준규칙 ${c[1]}\n〔${E(c[2])}〕</div><div class="t">${E(c[3])}</div>${OPT.map((o,j)=>ed?`<label class="o${j===1?' no':''}"><input type="checkbox" data-ck="${i}" value="${o}" id="c-${i}-${j}" aria-label="${E(c[2]).replace(/\n/g,' ')} ${o}"${d.checks[i]===o?' checked':''}><em>${o}</em></label>`:`<div class="o box">${d.checks[i]===o?'☑':'☐'}</div>`).join('')}`).join('')}</div></section>`}
+function photoSheet(ed){const d=R.d,T=TYPES[d.type];let h='';
+ for(let p=0;p<d.caps.length;p+=6){ if(!ed&&p&&!d.caps.slice(p,p+6).some((c,i)=>c||F['ph_'+(p+i)]))continue;
+  h+=`<section class="sheet">${hd(T.photo)}`;
+  for(let r=p;r<p+6;r+=2)h+=`<div class="ph">${[r,r+1].map(i=>{const im=F['ph_'+i];return `<div><div class="pic">${im?`<img src="${E(im)}" alt="${E(d.caps[i]||'이행 확인 사진')}">${ed?`<button type="button" class="danger" data-del="${i}">삭제</button>`:''}`:ed?`<label><input type="file" accept="image/*" data-ph="${i}" id="p-${i}"><b>사진 넣기</b>촬영 또는 앨범에서 선택</label>`:''}</div><div class="cap">${ed?`<input data-cap="${i}" id="q-${i}" value="${E(d.caps[i])}" placeholder="${i<2?'예: '+T.eg[i]:'내용'}" aria-label="사진 ${i+1} 내용">`:E(d.caps[i])}</div></div>`}).join('')}</div>`;
+  h+='</section>'}
+ return h}
+
+/* ══════ 목록 ══════ */
+function showList(){R=null;F={};dirty=false;dirtyF.clear();scrollTo(0,0);
+ const w=S.me.rank!=='view',vs=[...new Set([...(C.vendors||[])])];
+ $('#main').innerHTML=`${w?`<div class="new">${Object.entries(TYPES).map(([k,t])=>`<button data-new="${k}">${t.name} 작업계획서<small>새로 작성</small></button>`).join('')}</div>`:''}
+ <div class="bar"><input type="month" id="fm" value="${S.month}" aria-label="작업 월"><select id="ft" aria-label="작업 구분"><option value="">전체 구분</option>${Object.entries(TYPES).map(([k,t])=>`<option value="${k}">${t.name}</option>`).join('')}</select>
+ <select id="fv" aria-label="협력회사"><option value="">전체 업체</option>${vs.map(v=>`<option>${E(v)}</option>`).join('')}</select><input class="q" id="fq" type="search" placeholder="작업내용·위치 검색" aria-label="검색"><button id="form0">빈 양식 출력</button></div>
+ <div class="list" id="list"><div class="empty">불러오는 중입니다.</div></div>`;
+ $('#ft').value=S.ft;$('#fv').value=S.fv;$('#fq').value=S.fq;watch()}
+function watch(){stop&&stop();stop=db.watch(S.month,o=>{S.rows=Object.entries(o).map(([id,v])=>{try{return{...v,id,d:JSON.parse(v.doc)}}catch{return null}}).filter(Boolean).sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at);drawList()},e=>{const l=$('#list');if(l)l.innerHTML='<div class="empty">목록을 불러오지 못했습니다. 데이터베이스 권한 설정을 확인하세요.</div>';fail(e)})}
+function drawList(){const l=$('#list');if(!l)return;
+ const rs=S.rows.filter(r=>(!S.ft||r.type===S.ft)&&(!S.fv||r.vendor===S.fv)&&(!S.fq||(r.d.task+r.d.where+r.vendor+r.d.work).includes(S.fq)));
+ l.innerHTML=rs.map(r=>{const d=r.d,b=d.checks.filter(x=>x==='부적합').length;return `<button class="li" data-open="${E(r.id)}"><b>${E(r.date.slice(5).replace('-','.'))}${d.to&&d.to!==d.from?'~'+E(d.to.slice(5).replace('-','.')):''}</b><b>${TYPES[d.type]?.name||''}</b><span>${E(r.vendor)}</span><span class="w">${E(d.task||'(작업내용 미입력)')} <span class="m">${E(d.where)}</span></span><span class="m k">점검 ${d.checks.filter(Boolean).length}/${d.checks.length}${b?` <span class="bad">부적합 ${b}</span>`:''} · 사진 ${nPhoto(d)} · 서명 ${signed(d)}/7</span><span class="st${r.done?' done':''}">${r.done?'등록완료':'작성중'}</span></button>`}).join('')||`<div class="empty">${S.rows.length?'조건에 맞는 계획서가 없습니다.':E(S.month.replace('-','년 '))+'월에 등록된 계획서가 없습니다.'}</div>`}
+
+/* ══════ 편집 ══════ */
+const dkey=()=>'permit-'+C.field.code+'-'+(R.id||'new-'+R.d.type);
+const saveDraft=()=>{try{localStorage.setItem(dkey(),JSON.stringify(R.d))}catch{}},dropDraft=()=>{try{localStorage.removeItem(dkey())}catch{}};
+async function open(r){
+ R=r;F={};dirty=false;dirtyF.clear();tab='plan';
+ try{if(r.id)F=await db.files(r.id)}catch(e){fail(e);R=null;return}
+ let dr=null;try{dr=JSON.parse(localStorage.getItem(dkey()))}catch{}
+ if(dr&&dr.type===r.d.type&&canEdit(r)&&!DEMO){const a=await ask('저장하지 않은 내용이 있습니다','<p>이 기기에서 작성하다 저장하지 않은 내용을 불러올까요? 저장 전 사진과 서명은 남아 있지 않습니다.</p>',[['버리기','x'],['불러오기','y','main']]);
+  if(a==='y'){for(const k of Object.keys(dr.signs||{}))if(!F['sig_'+k])delete dr.signs[k];R.d={...R.d,...dr};dirty=true}else if(a==='x')dropDraft()}
+ scrollTo(0,0);draw()}
+function draw(){const ed=canEdit(R),y=scrollY,old=Object.values(R.d.signs).some(s=>s.h!==mark(R.d));
+ $('#main').innerHTML=`<datalist id="vendors">${(C.vendors||[]).map(v=>`<option value="${E(v)}">`).join('')}</datalist><datalist id="wheres">${(C.map?.zones||[]).map(z=>`<option value="${E(z.seg+' '+z.name)}">`).join('')}</datalist>
+ <div class="tools"><button id="back">목록</button><div class="tabs">${[['plan','계획서'],['check','체크리스트'],['photo','사진대지']].map(t=>`<button data-tab="${t[0]}" class="${tab===t[0]?'on':''}" aria-pressed="${tab===t[0]}">${t[1]}</button>`).join('')}</div>
+ ${R.id&&S.me.rank!=='view'?'<button id="copy">복사해서 새로</button>':''}${R.id&&ed?'<button id="del" class="danger">삭제</button>':''}<button id="prt">출력</button>${ed?`<button id="save">저장</button>${R.done?'<button id="reopen">완료 취소</button>':'<button id="done" class="main">등록완료</button>'}`:''}</div>
+ <p class="info${old?' warn':''}">${old?'주황색 테두리의 서명은 계획 내용이 바뀌기 전에 받은 것입니다. 내용을 확인하고 다시 서명받으세요.':R.done?(ed?'등록완료된 계획서입니다.':'등록완료되어 수정할 수 없습니다. 수정이 필요하면 원청에 완료 취소를 요청하세요.'):ed?'노란 칸을 누르면 입력할 수 있습니다. 서명 칸은 누르면 서명창이 열립니다.':'조회만 할 수 있습니다.'}</p>
+ <div id="sheet">${{plan:planSheet,check:checkSheet,photo:photoSheet}[tab](ed)}</div>${tab==='photo'&&ed&&R.d.caps.length<18?'<p style="text-align:center"><button id="more">사진 6칸 추가</button></p>':''}`;
+ document.querySelectorAll('#sheet textarea').forEach(grow);scrollTo(0,y)}
+const grow=t=>{t.style.height='0px';t.style.minHeight='0';t.style.height=Math.max(t.id==='f-work'?128:54,t.scrollHeight)+'px'};
+const touch=()=>{dirty=true;saveDraft()};
+async function save(done){if(busy)return false;
+ const d=R.d;if(!d.from||!d.vendor.trim()){toast('협력회사명과 작업일자는 반드시 입력하세요.',true);return false}
+ if(d.to&&d.to<d.from){toast('작업 종료일이 시작일보다 빠릅니다.',true);return false}
+ busy=true;toast('저장하는 중입니다.');
+ try{
+  if(!DEMO){const on=await Promise.race([ref('members/'+S.me.uid).get().then(()=>1),new Promise(r=>setTimeout(r,10000))]);if(!on)throw Error('timeout')}
+  const id=R.id||db.id(),cur=R.id?await db.plan(id):null;
+  if(R.id&&(cur?.rev||0)!==(R.rev||0)){toast(cur?'다른 사람이 먼저 수정했습니다. 목록에서 다시 열어 확인하세요.':'이미 삭제된 계획서입니다.',true);return false}
+  d.nph=Object.keys(F).filter(k=>k.startsWith('ph_')).length;
+  const rec=(dn)=>({type:d.type,date:d.from,vendor:d.vendor.trim(),by:R.by||S.me.uid,at:Date.now(),rev:(R.rev||0)+1,done:dn,doc:JSON.stringify(d)});
+  const files=[...dirtyF];
+  if(files.length||!done)await db.setPlan(id,rec(false));
+  const was=dkey();const by=R.by||S.me.uid;
+  if(files.length||!done){R.id=id;R.by=by;R.rev=(R.rev||0)+1}
+  for(const k of files){await db.setFile(id,k,F[k]||null);dirtyF.delete(k)}
+  if(done){const v=rec(true);await db.setPlan(id,v);R.id=id;R.by=by;R.rev=v.rev}
+  R.done=done;dirty=false;try{localStorage.removeItem(was)}catch{}dropDraft();
+  toast(done?'등록완료되었습니다.':'저장되었습니다.');draw();return true
+ }catch(e){fail(e);return false}finally{busy=false}}
+async function finish(){const d=R.d,T=TYPES[d.type],miss=[],must=[];
+ for(const[k,n]of[['site','현장명'],['made','작성일자'],['task','주요 작업내용'],['where','작업위치'],['work','세부작업내용']])if(!d[k].trim())must.push(n);
+ if(!(T.men===1?d.menText.trim():d.men.some(m=>m.trim())))must.push('작업인원');
+ const n=d.checks.filter(x=>!x).length;if(n)must.push(`체크리스트 미확인 ${n}건`);
+ if(d.checks.includes('부적합')&&!d.fault.trim())must.push('부적합 항목의 조치사항 / 재확인 결과');
+ if(must.length){await ask('아직 완료할 수 없습니다',`<p>아래 항목을 먼저 입력하세요.</p><ul>${must.map(m=>`<li>${E(m)}</li>`).join('')}</ul>`,[['확인',1,'main']]);return}
+ const names={s1:'관리감독자(당사)',s2:T.second.join('')};APPR.forEach(a=>names[a[0]]=a[1].replace('\n',' '));
+ const ns=Object.keys(names).filter(k=>!d.signs[k]);if(ns.length)miss.push('서명 없음: '+ns.map(k=>names[k]).join(', '));
+ const os=Object.keys(d.signs).filter(k=>d.signs[k].h!==mark(d));if(os.length)miss.push('내용 변경 전 서명: '+os.map(k=>names[k]).join(', '));
+ if(!Object.keys(F).some(k=>k.startsWith('ph_')))miss.push('이행 확인 사진 없음');
+ const go=await ask('등록완료 처리할까요?',(miss.length?`<ul>${miss.map(m=>`<li>${E(m)}</li>`).join('')}</ul>`:'')+'<p>완료 후에는 협력사 계정으로 수정할 수 없습니다.</p>',[['취소',0],[miss.length?'그래도 완료':'등록완료',1,'main']]);
+ if(go)await save(true)}
+async function leave(){if(dirty){const a=await ask('저장하지 않았습니다','<p>변경한 내용을 저장할까요?</p>',[['저장 안 함','n'],['저장','y','main']]);if(!a)return;if(a==='y'&&!await save(R.done))return;if(a==='n')dropDraft()}showList()}
+
+/* 서명창 */
+async function sign(k){const s=R.d.signs[k];let ink=false;
+ const p=ask('서명',`<input type="text" id="sn" placeholder="성명" aria-label="성명" value="${E(s?.name||'')}" list="supers"><datalist id="supers">${[...new Set(Object.values(C.roles||{}).flatMap(r=>Array.isArray(r)?r:Object.values(r).flat()))].map(n=>`<option value="${E(n.replace(/ \(.*/,''))}">`).join('')}</datalist><canvas id="pad" aria-label="서명 그리기"></canvas><p class="info" style="margin:6px 0 0">손가락이나 마우스로 서명하세요.</p>`,
+  [...(s?[['서명 삭제',()=>'del','danger']]:[]),['지우기',()=>{clear();return undefined}],['취소',0],['확인',()=>{const n=$('#sn').value.trim();if(!n){toast('성명을 입력하세요.',true);return}if(!ink){toast('서명을 그려 주세요.',true);return}return{n,img:trim()}},'main']]);
+ const c=$('#pad'),b=c.getBoundingClientRect();c.width=b.width*2;c.height=b.height*2;const x=c.getContext('2d');x.scale(2,2);x.lineWidth=3;x.lineCap=x.lineJoin='round';x.strokeStyle='#111';
+ let bx=[1e9,1e9,0,0],on=false;const clear=()=>{x.clearRect(0,0,c.width,c.height);ink=false;bx=[1e9,1e9,0,0]};
+ const at=e=>{const q=c.getBoundingClientRect(),X=e.clientX-q.left,Y=e.clientY-q.top;bx=[Math.min(bx[0],X),Math.min(bx[1],Y),Math.max(bx[2],X),Math.max(bx[3],Y)];return[X,Y]};
+ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);on=true;x.beginPath();x.moveTo(...at(e))};c.onpointermove=e=>{if(on){x.lineTo(...at(e));x.stroke();ink=true}};c.onpointerup=c.onpointercancel=()=>on=false;
+ const trim=()=>{const w=bx[2]-bx[0]+12,h=bx[3]-bx[1]+12,o=document.createElement('canvas'),z=Math.min(1,300/w,120/h);o.width=w*z;o.height=h*z;o.getContext('2d').drawImage(c,(bx[0]-6)*2,(bx[1]-6)*2,w*2,h*2,0,0,o.width,o.height);return o.toDataURL('image/png')};
+ const v=await p;if(!v)return;
+ if(v==='del'){delete R.d.signs[k];delete F['sig_'+k]}else{R.d.signs[k]={name:v.n,at:Date.now(),h:mark(R.d)};F['sig_'+k]=v.img}
+ dirtyF.add('sig_'+k);touch();draw()}
+/* 사진 축소 */
+async function photo(i,file){try{const b=await createImageBitmap(file,{imageOrientation:'from-image'}),z=Math.min(1,1280/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*z;c.height=b.height*z;c.getContext('2d').drawImage(b,0,0,c.width,c.height);
+  F['ph_'+i]=c.toDataURL('image/jpeg',.74);dirtyF.add('ph_'+i);touch();draw()}catch{toast('이 사진은 열 수 없습니다. JPG 또는 PNG로 넣어 주세요.',true)}}
+
+/* ══════ 출력 ══════ */
+async function print(){const v=await ask('출력할 서식',[['plan','계획서'],['check','체크리스트'],['photo','사진대지']].map(p=>`<label class="pick"><input type="checkbox" value="${p[0]}" checked>${p[1]}</label>`).join('')+'<p class="info" style="margin:8px 0 0">인쇄창에서 프린터를 “PDF로 저장”으로 바꾸면 PDF 파일로 저장됩니다.</p>',[['취소',0],['출력',()=>{const a=[...document.querySelectorAll('#dlg .pick input:checked')].map(i=>i.value);if(!a.length){toast('출력할 서식을 선택하세요.',true);return}return a},'main']]);
+ if(!v)return;const m={plan:planSheet,check:checkSheet,photo:photoSheet};$('#print').innerHTML=v.map(k=>m[k](false)).join('');
+ await Promise.all([...document.querySelectorAll('#print img')].map(i=>i.decode().catch(()=>{})));
+ const t=document.title;document.title=[TYPES[R.d.type].plan,R.d.vendor,R.d.from].filter(Boolean).join('_').replace(/[\\/:*?"<>|]/g,'');window.print();setTimeout(()=>document.title=t,1000)}
+
+/* ══════ 이벤트 ══════ */
+$('#main').addEventListener('input',e=>{const t=e.target,x=t.dataset;
+ if(t.id==='fq'){S.fq=t.value.trim();drawList();return}
+ if(!R)return;
+ if(x.k){R.d[x.k]=t.value;if(t.tagName==='TEXTAREA')grow(t);touch()}
+ else if(x.men){R.d.men[x.men]=t.value;touch()}else if(x.cap){R.d.caps[x.cap]=t.value;touch()}});
+$('#main').addEventListener('change',e=>{const t=e.target,x=t.dataset;
+ if(t.id==='fm'){if(t.value){S.month=t.value;watch()}}else if(t.id==='ft'){S.ft=t.value;drawList()}else if(t.id==='fv'){S.fv=t.value;drawList()}
+ else if(x.ck){R.d.checks[x.ck]=t.checked?t.value:'';document.querySelectorAll(`[data-ck="${x.ck}"]`).forEach(o=>{if(o!==t)o.checked=false});touch()}
+ else if(x.ph&&t.files[0])photo(+x.ph,t.files[0])});
+$('#main').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
+ if(x.new)open({d:blank(x.new)});
+ else if(x.open){const r=S.rows.find(r=>r.id===x.open);if(r)open({...r,d:structuredClone(r.d)})}
+ else if(x.tab){tab=x.tab;draw();scrollTo(0,0)}else if(x.sig)sign(x.sig);
+ else if(x.del){delete F['ph_'+x.del];dirtyF.add('ph_'+x.del);touch();draw()}
+ else if(b.id==='back')leave();else if(b.id==='save')save(!!R.done);else if(b.id==='done')finish();else if(b.id==='reopen')save(false);else if(b.id==='prt')print();
+ else if(b.id==='more'){R.d.caps.push(...Array(6).fill(''));touch();draw()}
+ else if(b.id==='copy'){if(dirty){toast('먼저 저장한 뒤 복사하세요.',true);return}const d=structuredClone(R.d);Object.assign(d,{made:day(),from:day(),to:'',signs:{},fault:'',checks:d.checks.map(()=>''),caps:Array(6).fill(''),nph:0});if(S.me.rank==='edit'&&S.me.vendor)d.vendor=S.me.vendor;R={d};F={};tab='plan';dirtyF.clear();dirty=true;draw();toast('내용을 복사했습니다. 서명·점검·사진은 비웠습니다.')}
+ else if(b.id==='del'){if(await ask('이 계획서를 삭제할까요?','<p>사진과 서명까지 모두 지워지며 되돌릴 수 없습니다.</p>',[['취소',0],['삭제',1,'danger']]))try{await db.dropFiles(R.id);await db.setPlan(R.id,null);dropDraft();toast('삭제되었습니다.');showList()}catch(e){fail(e)}}
+ else if(b.id==='form0'){const k=await ask('빈 양식 출력','<p>출력할 양식을 고르세요.</p>',Object.entries(TYPES).map(([k,t])=>[t.name,k,'main']));if(!k)return;const d=blank(k);Object.assign(d,{made:'',from:'',vendor:''});R={d};F={};await print();R=null}});
+addEventListener('beforeunload',e=>{if(dirty&&!DEMO)e.preventDefault()});
+
+/* ══════ 접속 ══════ */
+const show=v=>{for(const i of['auth','wait','main','top'])$('#'+i).hidden=!v.includes(i)};
+function enter(me){const first=!S.me;S.me=me;show(['main','top']);$('#who').textContent=[me.name||me.email,{own:'원청 관리자',edit:me.vendor||'협력사',view:'조회'}[me.rank]].filter(Boolean).join(' · ');if(first)showList()}
+if(DEMO){$('#demo').hidden=false;
+ for(const[k,task,where,vendor]of[['high','(예시) 이동식 틀비계 조립','2구간 공동주택2',C.vendors?.[1]||'협력사'],['fire','(예시) 강관 용단','1구간 의료시설',C.vendors?.[1]||'협력사']]){const d=blank(k);Object.assign(d,{vendor,task,where});mem.plans['ex-'+k]={type:k,date:d.from,vendor,by:'demo',at:1,rev:1,done:false,doc:JSON.stringify(d)}}
+ enter({uid:'demo',rank:'own',name:'연습'});$('#out').hidden=true
+}else if(!window.firebase){show(['auth']);$('#aerr').hidden=false;$('#aerr').textContent='인터넷 연결을 확인하고 새로고침하세요.'}
+else{firebase.initializeApp(C.firebase);let off=null;
+ firebase.auth().onAuthStateChanged(u=>{off&&off();off=null;stop&&stop();stop=null;S.me=null;R=null;dirty=false;$('#main').innerHTML='';$('#print').innerHTML='';if(!u){show(['auth']);return}
+  const m=ref('members/'+u.uid),h=m.on('value',s=>{const v=s.val();if(!v){S.me=null;stop&&stop();show(['wait']);return}enter({uid:u.uid,email:u.email,...(typeof v==='string'?{rank:v}:v)})},()=>show(['wait']));off=()=>m.off('value',h)});
+ $('#auth').onsubmit=async e=>{e.preventDefault();$('#aerr').hidden=true;try{await firebase.auth().signInWithEmailAndPassword($('#em').value.trim(),$('#pw').value);$('#pw').value=''}catch(x){$('#aerr').hidden=false;$('#aerr').textContent=/network/.test(x.code)?'인터넷 연결을 확인하세요.':/too-many/.test(x.code)?'시도가 많아 잠시 막혔습니다. 몇 분 뒤 다시 하세요.':'이메일 또는 비밀번호가 맞지 않습니다.'}};
+ const out=async()=>{if(dirty){const a=await ask('저장하지 않았습니다','<p>저장하지 않고 로그아웃할까요?</p>',[['취소',0],['로그아웃',1,'danger']]);if(!a)return}dirty=false;firebase.auth().signOut()};$('#out').onclick=out;$('#wout').onclick=out}
+}
+</script>
+</body>
+</html>
