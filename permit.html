@@ -20,15 +20,24 @@ button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid #2f7de1;outline-offset:1px}
 .top{background:var(--ink);color:#fff;display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding:12px max(16px,calc((100% - 1180px)/2))}
 .top img{height:20px;max-width:46vw;object-fit:contain;object-position:left}
-.top b{font-size:17px}.top span{margin-left:auto;font-size:13px;color:#d5d6d8}
-.top button,.top a{min-height:36px;background:none;color:#fff;border:1px solid #77787b;border-radius:4px;padding:0 12px;font-size:13px;text-decoration:none;display:inline-flex;align-items:center}
+.top b{font-size:17px}.top nav{margin-left:auto;display:flex;gap:6px}.top em{font-style:normal;background:#fff;color:var(--ink);border-radius:9px;padding:0 7px;margin-left:6px;font-weight:700}
+.top button{min-height:40px;background:none;color:#fff;border:1px solid #77787b;border-radius:4px;padding:0 12px;font-size:13px;text-decoration:none;display:inline-flex;align-items:center}
 .demo{background:#ffe27a;color:#3b2b00;text-align:center;padding:8px 16px;font-weight:500}
-main{max-width:1180px;margin:0 auto;padding:22px 16px 90px}
+main{max-width:1180px;margin:0 auto;padding:22px 16px 110px}
 /* 로그인 */
 .auth{max-width:380px;margin:9vh auto;background:#fff;padding:32px 28px;border-radius:6px}
 .auth img{width:210px;display:block;margin-bottom:22px}.auth h1{font-size:22px;margin:0 0 18px}
 .auth input{width:100%;height:46px;margin-bottom:10px;padding:0 12px;border:1px solid #9b9ca0;border-radius:4px;font-size:16px}
-.auth button{width:100%;margin-top:4px}.err{color:var(--red);margin:6px 0}
+.auth button{width:100%;margin-top:8px;min-height:46px}.auth label{display:block;font-size:14px;font-weight:500;margin:2px 0 4px}
+.auth select{width:100%;height:46px;margin-bottom:10px;padding:0 8px;border:1px solid #9b9ca0;border-radius:4px;font-size:16px;background:#fff}
+.auth label.pick{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400}.auth label.pick input{width:20px;height:20px;margin:0}
+.agree{font-size:14px;margin:4px 0}.agree summary{cursor:pointer;padding:8px 0}.agree p{margin:0;color:var(--sub)}
+.mem{background:#fff;border-radius:6px;padding:12px 16px;margin-bottom:8px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.mem .m{color:var(--sub);font-size:14px}.mem .row{display:flex;gap:8px;flex-wrap:wrap}.mem select{height:42px;border:1px solid #9b9ca0;border-radius:4px;background:#fff;padding:0 8px;font-size:15px}
+.team h2{font-size:18px;margin:22px 0 10px}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.foot button{flex:0 1 180px;min-height:48px;padding:0 8px}
+.sglog{width:210mm;max-width:100%;margin:14px auto 0;font-size:14px;color:var(--sub);padding:0 4px}.sglog b{color:var(--ink)}.sglog p{margin:2px 0}.err{color:var(--red);margin:6px 0}
 /* 목록 */
 .new{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
 .new button{min-height:84px;background:var(--ink);color:#fff;border:0;font-size:19px;font-weight:700;text-align:left;padding:0 22px}
@@ -102,14 +111,15 @@ dialog h3{margin:0 0 10px;font-size:18px}dialog .row{display:flex;gap:8px;justif
 dialog ul{margin:0;padding-left:20px}dialog input[type=text]{width:100%;height:46px;border:1px solid #9b9ca0;border-radius:4px;padding:0 12px;font-size:16px;margin-bottom:10px}
 dialog label.pick{display:flex;gap:10px;align-items:center;min-height:44px}dialog label.pick input{width:20px;height:20px}
 canvas{width:100%;height:190px;border:1px solid #9b9ca0;touch-action:none;display:block;background:#fff}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:4px;z-index:50;max-width:92vw}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:4px;z-index:50;max-width:92vw}
 #toast.bad{background:var(--red);color:#fff}
 #print{display:none}
 @media screen and (max-width:760px){
  .new{gap:6px}.new button{padding:0 10px;font-size:15px;min-height:70px}.new small{display:none}
  .li{grid-template-columns:auto auto 1fr auto;gap:2px 10px}.li .w{grid-column:1/-1;order:5}.li .m.k{grid-column:1/-1;order:6}
  .hd h2{font-size:17px;word-break:keep-all}.new button{word-break:keep-all}.v .dt{flex-wrap:wrap;padding-left:4px}.v .dt input{flex:1 1 100%;height:44px}.pic label{font-size:12px}
- .top span{display:none}.top button{margin-left:auto}
+ .top img{display:none}.top button{padding:0 10px}
+ .mem{grid-template-columns:1fr}
  .sheet{padding:14px 10px;font-size:14px}.hd{grid-template-columns:86px 1fr}.hd img{width:80px}.hd h2{font-size:19px;text-align:right}.hd>:last-child:not(h2){display:none}
  .g4{grid-template-columns:104px 1fr}.g2{grid-template-columns:1fr}.g2 .l br{display:none}
  .v input,.v textarea,.men input{font-size:16px;min-height:44px}.men{grid-template-columns:1fr 1fr}.men>div,.men>div:nth-child(n+5){border-bottom:1px solid #a4a5a8}.men>div:nth-child(2n){border-right:0}
@@ -135,16 +145,28 @@ canvas{width:100%;height:190px;border:1px solid #9b9ca0;touch-action:none;displa
 </style>
 </head>
 <body>
-<header class="top" id="top" hidden><img src="./ci-light.png" alt="HDC현대산업개발"><b>고소·화기·밀폐 작업계획서</b><span id="who"></span><a href="./index.html">상황판</a><button id="out">로그아웃</button></header>
+<header class="top" id="top" hidden><img src="./ci-light.png" alt="HDC현대산업개발"><b>작업계획서</b><nav><button id="nList">목록</button><button id="nTeam" hidden>회원관리<em id="nWait" hidden></em></button><button id="nMe">내 정보</button></nav></header>
 <div class="demo" id="demo" hidden>연습 화면입니다. 입력한 내용은 저장되지 않고, 새로고침하면 사라집니다.</div>
 <form class="auth" id="auth" hidden>
   <img src="./ci-dark.png" alt="HDC현대산업개발"><h1>고소·화기·밀폐 작업계획서</h1>
-  <input type="email" id="em" placeholder="이메일" aria-label="이메일" autocomplete="username" required>
-  <input type="password" id="pw" placeholder="비밀번호" aria-label="비밀번호" autocomplete="current-password" required>
-  <p class="err" id="aerr" role="alert" hidden></p><button class="main">접속</button>
-  <p class="info" style="margin:14px 0 0">현장 상황판과 같은 계정을 사용합니다.</p>
+  <label for="em">휴대폰번호</label><input id="em" inputmode="tel" autocomplete="username" placeholder="01012345678" required>
+  <label for="pw">비밀번호</label><input type="password" id="pw" autocomplete="current-password" required>
+  <p class="err" id="aerr" role="alert" hidden></p><button class="main">로그인</button>
+  <button type="button" id="goJoin">처음이면 가입하기</button>
+  <p class="info" style="margin:14px 0 0">비밀번호를 잊었으면 원청 안전관리자에게 초기화를 요청하세요. 상황판 관리자는 이메일로 로그인합니다.</p>
 </form>
-<div class="auth" id="wait" hidden><h1>접속 권한 대기</h1><p>계정은 확인되었지만 아직 권한이 없습니다. 원청 안전관리자에게 상황판 [인원] 메뉴에서 권한 지정을 요청하세요.</p><button id="wout">다른 계정으로 접속</button></div>
+<form class="auth" id="join" hidden>
+  <h1 id="jt">가입하기</h1><p class="info" id="jm" hidden></p>
+  <label for="jn">이름</label><input id="jn" maxlength="20" autocomplete="name" required>
+  <label for="jv">소속 업체</label><select id="jv" required></select><input id="jv2" maxlength="60" placeholder="업체명 입력" aria-label="업체명 직접 입력" hidden>
+  <div id="jacc"><label for="jp">휴대폰번호 (로그인 아이디)</label><input id="jp" inputmode="tel" autocomplete="username" placeholder="01012345678">
+  <label for="j1">비밀번호 (6자 이상)</label><input type="password" id="j1" minlength="6" autocomplete="new-password">
+  <label for="j2">비밀번호 확인</label><input type="password" id="j2" autocomplete="new-password"></div>
+  <details class="agree"><summary>개인정보 수집·이용 안내</summary><p>수집 항목: 이름, 소속 업체, 휴대폰번호<br>이용 목적: 로그인, 작업계획서 작성자와 서명자 확인<br>보관 장소: 구글 Firebase(싱가포르 서버)<br>보관 기간: 공사 종료 또는 삭제를 요청할 때까지<br>동의하지 않을 수 있으며, 이 경우 가입할 수 없습니다.</p></details>
+  <label class="pick" style="margin:0"><input type="checkbox" id="ja" required>개인정보 수집·이용에 동의합니다</label>
+  <p class="err" id="jerr" role="alert" hidden></p><button class="main">가입 신청</button><button type="button" id="goLogin">로그인으로 돌아가기</button>
+</form>
+<div class="auth" id="wait" hidden><h1 id="wt"></h1><p id="wm"></p><button id="wout">다른 계정으로 로그인</button></div>
 <main id="main" hidden></main>
 <div id="print"></div>
 <dialog id="dlg"></dialog>
@@ -178,11 +200,12 @@ const C=window.FIELD||{field:{code:'DEMO',name:'',},vendors:[],roles:{}},$=s=>do
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const DEMO=new URLSearchParams(location.search).has('demo');
 const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const S={me:null,rows:[],month:day().slice(0,7),ft:'',fv:'',fq:''};
-let R=null,F={},tab='plan',dirty=false,dirtyF=new Set(),stop=null,busy=false;
+const S={me:null,rows:[],month:day().slice(0,7),fv:'',fq:'',mem:{},joins:{}};
+const HOST=C.submission?.exempt?.[0]||C.vendors?.[0]||'원청';
+let R=null,F={},tab='plan',dirty=false,dirtyF=new Set(),stop=null,busy=false,page='list';
 
 /* ══════ 저장소 ══════ */
-const mem={plans:{},files:{}};
+const mem={plans:{},files:{},members:{},joins:{},logins:{}};
 const root=()=>'field/'+C.field.code,ref=p=>firebase.database().ref(root()+'/'+p);
 const db={
  watch(m,cb,err){
@@ -191,7 +214,15 @@ const db={
  async plan(id){return DEMO?mem.plans[id]||null:(await ref('plans/'+id).get()).val()},
  async files(id){return DEMO?{...mem.files[id]}:(await ref('planFiles/'+id).get()).val()||{}},
  id(){return DEMO?'d'+Date.now():ref('plans').push().key},
- async setPlan(id,v){if(DEMO){v?mem.plans[id]=v:delete mem.plans[id];db.ping&&db.ping()}else await ref('plans/'+id).set(v)},
+ async delPlan(id){if(DEMO){delete mem.plans[id];db.ping&&db.ping()}else await ref('plans/'+id).remove()},
+ /* 여러 사람이 동시에 저장해도 서로 덮어쓰지 않도록 서버의 최신 내용에 합칩니다 */
+ async tx(id,fn){if(DEMO){const v=fn(mem.plans[id]||null);if(v===undefined)return null;mem.plans[id]=v;db.ping&&db.ping();return v}
+  const o=await ref('plans/'+id).transaction(fn,undefined,false);return o.committed?o.snapshot.val():null},
+ async recent(){if(DEMO)return mem.plans;return(await ref('plans').orderByChild('date').limitToLast(80).get()).val()||{}},
+ team(cb){if(DEMO){db.tping=()=>cb(mem.members,mem.joins);db.tping();return()=>{}}
+  const a=ref('members'),b=ref('joins');let m=null,j=null;const f=()=>m&&j&&cb(m,j),h=a.on('value',s=>{m=s.val()||{};f()},fail),g=b.on('value',s=>{j=s.val()||{};f()},fail);return()=>{a.off('value',h);b.off('value',g)}},
+ async put(o){if(DEMO){for(const[p,v]of Object.entries(o)){const k=p.split('/');let t=mem;while(k.length>1){const n=k.shift();t=t[n]??={}}v===null?delete t[k[0]]:t[k[0]]=v}db.tping&&db.tping()}else await firebase.database().ref(root()).update(o)},
+ async ver(p){return DEMO?mem.logins[p]||'0':(await ref('logins/'+p).get()).val()||'0'},
  async setFile(id,k,v){if(DEMO){(mem.files[id]??={});v?mem.files[id][k]=v:delete mem.files[id][k]}else await ref('planFiles/'+id+'/'+k).set(v)},
  async dropFiles(id){if(DEMO)delete mem.files[id];else await ref('planFiles/'+id).remove()}
 };
@@ -201,22 +232,28 @@ let tt;const toast=(m,bad)=>{const t=$('#toast');t.textContent=m;t.className=bad
 const fail=e=>{console.error(e);toast(/permission/i.test(e?.code+e?.message)?'권한이 없어 처리하지 못했습니다.':'처리하지 못했습니다. 인터넷 연결을 확인하고 다시 시도하세요.',true)};
 const ask=(title,body,btns)=>new Promise(res=>{const d=$('#dlg');d.innerHTML=`<h3>${E(title)}</h3>${body}<div class="row">${btns.map((b,i)=>`<button type="button" class="${b[2]||''}" data-i="${i}">${E(b[0])}</button>`).join('')}</div>`;
  let v=null;d.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{v=btns[b.dataset.i][1];if(typeof v==='function'){v=v();if(v===undefined)return}d.close()});d.onclose=()=>res(v);d.showModal()});
-const blank=type=>({type,site:C.field.name,made:day(),vendor:S.me?.rank==='edit'&&S.me.vendor||'',from:day(),to:'',task:'',where:'',menText:'',men:Array(8).fill(''),work:'',fault:'',checks:TYPES[type].checks.map(()=>''),signs:{},caps:Array(6).fill('')});
+const blank=type=>({type,site:C.field.name,made:day(),vendor:S.me?.rank==='edit'&&S.me.vendor||'',from:day(),to:'',task:'',where:'',menText:'',men:Array(8).fill(''),work:'',fault:'',checks:TYPES[type].checks.map(()=>''),signs:{},ph:{},caps:Array(6).fill('')});
 /* 서명한 뒤 계획 내용이 바뀌었는지 비교하기 위한 값 */
 const mark=d=>{let h=0;for(const c of JSON.stringify([d.site,d.vendor,d.from,d.to,d.task,d.where,d.menText,d.men,d.work]))h=h*31+c.charCodeAt()|0;return h};
-const canEdit=r=>S.me.rank==='own'||S.me.rank==='edit'&&(!r.id||r.by===S.me.uid&&!r.done);
+const canEdit=r=>S.me.rank==='own'||S.me.rank==='edit'&&!r.done&&(!S.me.vendor||!r.id||r.vendor===S.me.vendor);
+const canDel=r=>r.id&&(S.me.rank==='own'||S.me.rank==='edit'&&r.by===S.me.uid&&!r.done);
+const roleOf=m=>m.rank==='own'?'원청 관리자':m.rank==='view'?'조회':m.vendor||'원청 직원';
+const merge=(b,m,x)=>{const o={...x};for(const k of Object.keys(m)){const v=m[k];
+  if(Array.isArray(v)){o[k]=Array.from({length:Math.max(v.length,(x[k]||[]).length)},(_,i)=>v[i]!==undefined&&v[i]!==(b[k]||[])[i]?v[i]:(x[k]||[])[i]??v[i])}
+  else if(v&&typeof v==='object'){const g={...x[k]};for(const s of new Set([...Object.keys(v),...Object.keys(b[k]||{})]))if(JSON.stringify(v[s])!==JSON.stringify(b[k]?.[s])){if(v[s])g[s]=v[s];else delete g[s]}o[k]=g}
+  else if(v!==b[k])o[k]=v}return o};
 const dates=d=>d.from?(d.from.replaceAll('-','.')+(d.to&&d.to!==d.from?' ~ '+d.to.replaceAll('-','.'):'')):'';
-const nPhoto=d=>d.nph||0,signed=d=>Object.keys(d.signs||{}).length;
+const nPhoto=d=>Object.keys(d.ph||{}).length,signed=d=>Object.keys(d.signs||{}).length;
 
 /* ══════ 양식 그리기 (화면 입력용 ed=true / 출력용 ed=false) ══════ */
 const hd=t=>`<div class="hd"><img src="./ci-dark.png" alt="HDC현대산업개발"><h2>${t}</h2><span></span></div>`;
 const L=(t,s,br)=>`<div class="l"><span>${E(t).replace(/\n/g,'<br>')}</span>${s?`<small>${s}</small>`:''}</div>`;
 function sig(k,label,ed){const s=R.d.signs[k],im=F['sig_'+k],inner=`<span>${E(s?.name||'')}</span>${im?`<img src="${E(im)}" alt="서명">`:`<i>(${label})</i>`}`;
- return ed?`<button type="button" class="sg${s&&s.h!==mark(R.d)?' old':''}" data-sig="${k}" title="눌러서 서명">${inner}</button>`:`<div class="sg">${inner}</div>`}
+ return ed?`<button type="button" id="s-${k}" class="sg${s&&s.h!==mark(R.d)?' old':''}" data-sig="${k}" title="눌러서 서명">${inner}</button>`:`<div class="sg">${inner}</div>`}
 function planSheet(ed){const d=R.d,T=TYPES[d.type];
  const f=(k,o='')=>ed?`<div class="v"><input data-k="${k}" id="f-${k}" value="${E(d[k])}" ${o}></div>`:`<div class="v"><p>${E(k==='made'?d[k].replaceAll('-','.'):d[k])}</p></div>`;
  const ta=k=>ed?`<textarea data-k="${k}" id="f-${k}" aria-label="${k==='work'?'세부작업내용':'부적정 조치사항'}">${E(d[k])}</textarea>`:`<p>${E(d[k])}</p>`;
- const lock=S.me?.rank==='edit'&&S.me.vendor?'readonly':'list="vendors"';
+ const lock=S.me?.vendor?'readonly':'list="vendors"';
  return `<section class="sheet plan">${hd(T.plan)}
  <div class="g g4">${L('현장명')}${f('site','aria-label="현장명"')}${L('작성일자')}${f('made','type="date" aria-label="작성일자"')}</div>
  <div class="g g4">${L('협력회사명')}${f('vendor',lock+' aria-label="협력회사명"')}${L('작업일자')}${ed?`<div class="v"><div class="dt"><input type="date" data-k="from" id="f-from" value="${E(d.from)}" aria-label="작업 시작일">~<input type="date" data-k="to" id="f-to" value="${E(d.to)}" aria-label="작업 종료일(하루면 비움)"></div></div>`:`<div class="v"><p>${E(dates(d))}</p></div>`}
@@ -239,16 +276,16 @@ function photoSheet(ed){const d=R.d,T=TYPES[d.type];let h='';
  return h}
 
 /* ══════ 목록 ══════ */
-function showList(){R=null;F={};dirty=false;dirtyF.clear();scrollTo(0,0);
- const w=S.me.rank!=='view',vs=[...new Set([...(C.vendors||[])])];
- $('#main').innerHTML=`${w?`<div class="new">${Object.entries(TYPES).map(([k,t])=>`<button data-new="${k}">${t.name} 작업계획서<small>새로 작성</small></button>`).join('')}</div>`:''}
- <div class="bar"><input type="month" id="fm" value="${S.month}" aria-label="작업 월"><select id="ft" aria-label="작업 구분"><option value="">전체 구분</option>${Object.entries(TYPES).map(([k,t])=>`<option value="${k}">${t.name}</option>`).join('')}</select>
- <select id="fv" aria-label="협력회사"><option value="">전체 업체</option>${vs.map(v=>`<option>${E(v)}</option>`).join('')}</select><input class="q" id="fq" type="search" placeholder="작업내용·위치 검색" aria-label="검색"><button id="form0">빈 양식 출력</button></div>
+function nav(p){page=p;R=null;F={};dirty=false;dirtyF.clear();scrollTo(0,0);$('#nTeam').hidden=S.me.rank!=='own'}
+function showList(){nav('list');const host=!S.me.vendor;
+ $('#main').innerHTML=`${S.me.rank!=='view'?`<div class="new">${Object.entries(TYPES).map(([k,t])=>`<button data-new="${k}">${t.name} 작업계획서<small>새로 작성</small></button>`).join('')}</div>`:''}
+ <div class="bar"><input type="month" id="fm" value="${S.month}" aria-label="작업 월">${host?`<select id="fv" aria-label="협력회사"><option value="">전체 업체</option>${(C.vendors||[]).map(v=>`<option>${E(v)}</option>`).join('')}</select>`:''}<input class="q" id="fq" type="search" placeholder="작업내용·위치 검색" aria-label="검색"></div>
  <div class="list" id="list"><div class="empty">불러오는 중입니다.</div></div>`;
- $('#ft').value=S.ft;$('#fv').value=S.fv;$('#fq').value=S.fq;watch()}
-function watch(){stop&&stop();stop=db.watch(S.month,o=>{S.rows=Object.entries(o).map(([id,v])=>{try{return{...v,id,d:JSON.parse(v.doc)}}catch{return null}}).filter(Boolean).sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at);drawList()},e=>{const l=$('#list');if(l)l.innerHTML='<div class="empty">목록을 불러오지 못했습니다. 데이터베이스 권한 설정을 확인하세요.</div>';fail(e)})}
+ if(host)$('#fv').value=S.fv;else S.fv=S.me.vendor;$('#fq').value=S.fq;watch()}
+function watch(){stop&&stop();stop=db.watch(S.month,o=>{S.rows=rows(o);drawList()},e=>{const l=$('#list');if(l)l.innerHTML='<div class="empty">목록을 불러오지 못했습니다. 새로고침해도 같으면 원청 안전관리자에게 알려 주세요.</div>';console.error(e)})}
+const rows=o=>Object.entries(o).map(([id,v])=>{try{return{...v,id,d:JSON.parse(v.doc)}}catch{return null}}).filter(Boolean).sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at);
 function drawList(){const l=$('#list');if(!l)return;
- const rs=S.rows.filter(r=>(!S.ft||r.type===S.ft)&&(!S.fv||r.vendor===S.fv)&&(!S.fq||(r.d.task+r.d.where+r.vendor+r.d.work).includes(S.fq)));
+ const rs=S.rows.filter(r=>(!S.fv||r.vendor===S.fv)&&(!S.fq||(r.d.task+r.d.where+r.vendor+r.d.work).includes(S.fq)));
  l.innerHTML=rs.map(r=>{const d=r.d,b=d.checks.filter(x=>x==='부적합').length;return `<button class="li" data-open="${E(r.id)}"><b>${E(r.date.slice(5).replace('-','.'))}${d.to&&d.to!==d.from?'~'+E(d.to.slice(5).replace('-','.')):''}</b><b>${TYPES[d.type]?.name||''}</b><span>${E(r.vendor)}</span><span class="w">${E(d.task||'(작업내용 미입력)')} <span class="m">${E(d.where)}</span></span><span class="m k">점검 ${d.checks.filter(Boolean).length}/${d.checks.length}${b?` <span class="bad">부적합 ${b}</span>`:''} · 사진 ${nPhoto(d)} · 서명 ${signed(d)}/7</span><span class="st${r.done?' done':''}">${r.done?'등록완료':'작성중'}</span></button>`}).join('')||`<div class="empty">${S.rows.length?'조건에 맞는 계획서가 없습니다.':E(S.month.replace('-','년 '))+'월에 등록된 계획서가 없습니다.'}</div>`}
 
 /* ══════ 편집 ══════ */
@@ -259,15 +296,18 @@ async function open(r){
  try{if(r.id)F=await db.files(r.id)}catch(e){fail(e);R=null;return}
  let dr=null;try{dr=JSON.parse(localStorage.getItem(dkey()))}catch{}
  if(dr&&dr.type===r.d.type&&canEdit(r)&&!DEMO){const a=await ask('저장하지 않은 내용이 있습니다','<p>이 기기에서 작성하다 저장하지 않은 내용을 불러올까요? 저장 전 사진과 서명은 남아 있지 않습니다.</p>',[['버리기','x'],['불러오기','y','main']]);
-  if(a==='y'){for(const k of Object.keys(dr.signs||{}))if(!F['sig_'+k])delete dr.signs[k];R.d={...R.d,...dr};dirty=true}else if(a==='x')dropDraft()}
- scrollTo(0,0);draw()}
+  if(a==='y'){for(const k of Object.keys(dr.signs||{}))if(!F['sig_'+k])delete dr.signs[k];for(const k of Object.keys(dr.ph||{}))if(!F['ph_'+k])delete dr.ph[k];R.d={...R.d,...dr};dirty=true}else if(a==='x')dropDraft()}
+ R.base=structuredClone(r.d);scrollTo(0,0);draw()}
 function draw(){const ed=canEdit(R),y=scrollY,old=Object.values(R.d.signs).some(s=>s.h!==mark(R.d));
  $('#main').innerHTML=`<datalist id="vendors">${(C.vendors||[]).map(v=>`<option value="${E(v)}">`).join('')}</datalist><datalist id="wheres">${(C.map?.zones||[]).map(z=>`<option value="${E(z.seg+' '+z.name)}">`).join('')}</datalist>
- <div class="tools"><button id="back">목록</button><div class="tabs">${[['plan','계획서'],['check','체크리스트'],['photo','사진대지']].map(t=>`<button data-tab="${t[0]}" class="${tab===t[0]?'on':''}" aria-pressed="${tab===t[0]}">${t[1]}</button>`).join('')}</div>
- ${R.id&&S.me.rank!=='view'?'<button id="copy">복사해서 새로</button>':''}${R.id&&ed?'<button id="del" class="danger">삭제</button>':''}<button id="prt">출력</button>${ed?`<button id="save">저장</button>${R.done?'<button id="reopen">완료 취소</button>':'<button id="done" class="main">등록완료</button>'}`:''}</div>
- <p class="info${old?' warn':''}">${old?'주황색 테두리의 서명은 계획 내용이 바뀌기 전에 받은 것입니다. 내용을 확인하고 다시 서명받으세요.':R.done?(ed?'등록완료된 계획서입니다.':'등록완료되어 수정할 수 없습니다. 수정이 필요하면 원청에 완료 취소를 요청하세요.'):ed?'노란 칸을 누르면 입력할 수 있습니다. 서명 칸은 누르면 서명창이 열립니다.':'조회만 할 수 있습니다.'}</p>
- <div id="sheet">${{plan:planSheet,check:checkSheet,photo:photoSheet}[tab](ed)}</div>${tab==='photo'&&ed&&R.d.caps.length<18?'<p style="text-align:center"><button id="more">사진 6칸 추가</button></p>':''}`;
+ <div class="tools"><div class="tabs">${[['plan','1 계획서'],['check','2 체크리스트'],['photo','3 사진']].map(t=>`<button data-tab="${t[0]}" class="${tab===t[0]?'on':''}" aria-pressed="${tab===t[0]}">${t[1]}</button>`).join('')}</div>
+ ${!R.id&&ed?'<button id="load">지난 계획서 불러오기</button>':''}${R.id&&S.me.rank!=='view'?'<button id="moreB">더보기</button>':''}</div>
+ <p class="info${old?' warn':''}">${old?'주황색 테두리의 서명은 계획 내용이 바뀌기 전에 받은 것입니다. 내용을 확인하고 다시 서명받으세요.':R.done?(ed?'등록완료된 계획서입니다.':'등록완료되어 수정할 수 없습니다. 수정이 필요하면 원청 관리자에게 완료 취소를 요청하세요.'):ed?'노란 칸을 누르면 입력할 수 있습니다. 서명 칸은 누르면 서명창이 열립니다.':'조회만 할 수 있습니다.'}</p>
+ <div id="sheet">${{plan:planSheet,check:checkSheet,photo:photoSheet}[tab](ed)}</div>${tab==='photo'&&ed&&R.d.caps.length<18?'<p style="text-align:center"><button id="more">사진 6칸 추가</button></p>':''}${tab==='plan'?signLog():''}
+ <div class="foot"><button id="back">목록</button><button id="prt">출력</button>${ed?`<button id="save"${R.done?' class="main"':''}>저장</button>${R.done?'':'<button id="done" class="main">등록완료</button>'}`:''}</div>`;
  document.querySelectorAll('#sheet textarea').forEach(grow);scrollTo(0,y)}
+const signName=k=>({s1:'관리감독자(당사)',s2:TYPES[R.d.type].second.join('')}[k]||APPR.find(a=>a[0]===k)[1].replace('\n',' '));
+const signLog=()=>{const l=Object.entries(R.d.signs).sort((a,b)=>a[1].at-b[1].at);return l.length?`<div class="sglog"><p><b>서명 기록</b> (출력되지 않음)</p>${l.map(([k,s])=>{const t=new Date(s.at);return`<p>${E(signName(k))} · ${E(s.name)} · ${t.getMonth()+1}.${t.getDate()} ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}${s.u?' · 입력 계정 '+E(s.u):''}</p>`}).join('')}</div>`:''};
 const grow=t=>{t.style.height='0px';t.style.minHeight='0';t.style.height=Math.max(t.id==='f-work'?128:54,t.scrollHeight)+'px'};
 const touch=()=>{dirty=true;saveDraft()};
 async function save(done){if(busy)return false;
@@ -276,17 +316,18 @@ async function save(done){if(busy)return false;
  busy=true;toast('저장하는 중입니다.');
  try{
   if(!DEMO){const on=await Promise.race([ref('members/'+S.me.uid).get().then(()=>1),new Promise(r=>setTimeout(r,10000))]);if(!on)throw Error('timeout')}
-  const id=R.id||db.id(),cur=R.id?await db.plan(id):null;
-  if(R.id&&(cur?.rev||0)!==(R.rev||0)){toast(cur?'다른 사람이 먼저 수정했습니다. 목록에서 다시 열어 확인하세요.':'이미 삭제된 계획서입니다.',true);return false}
-  d.nph=Object.keys(F).filter(k=>k.startsWith('ph_')).length;
-  const rec=(dn)=>({type:d.type,date:d.from,vendor:d.vendor.trim(),by:R.by||S.me.uid,at:Date.now(),rev:(R.rev||0)+1,done:dn,doc:JSON.stringify(d)});
-  const files=[...dirtyF];
-  if(files.length||!done)await db.setPlan(id,rec(false));
-  const was=dkey();const by=R.by||S.me.uid;
-  if(files.length||!done){R.id=id;R.by=by;R.rev=(R.rev||0)+1}
-  for(const k of files){await db.setFile(id,k,F[k]||null);dirtyF.delete(k)}
-  if(done){const v=rec(true);await db.setPlan(id,v);R.id=id;R.by=by;R.rev=v.rev}
-  R.done=done;dirty=false;try{localStorage.removeItem(was)}catch{}dropDraft();
+  const id=R.id||db.id(),fresh=!R.id,own=S.me.rank==='own';let why='';
+  if(!fresh){const cur=await db.plan(id);if(!cur){toast('이미 삭제된 계획서입니다.',true);return false}
+   if(cur.done&&!own){toast('이미 등록완료되어 저장할 수 없습니다. 원청 관리자에게 완료 취소를 요청하세요.',true);return false}
+   const now=await db.files(id);for(const k of dirtyF)if(F[k])now[k]=F[k];else delete now[k];F=now}
+  const put=async dn=>{const v=await db.tx(id,cur=>{if(!cur&&R.id)return null;if(cur&&cur.done&&!own){why='done';return}
+    const o=cur?merge(R.base,d,JSON.parse(cur.doc)):d;return{type:d.type,date:o.from,vendor:o.vendor.trim(),by:cur?cur.by:S.me.uid,at:Date.now(),rev:(cur?.rev||0)+1,done:dn,doc:JSON.stringify(o)}});
+   if(!v)throw Error(why||'gone');return v};
+  const was=dkey();let v=null;
+  if(fresh){v=await put(false);R.id=id;Object.assign(R,{by:v.by,vendor:v.vendor});R.base=structuredClone(d);try{localStorage.removeItem(was)}catch{}}
+  for(const k of[...dirtyF]){await db.setFile(id,k,F[k]||null);dirtyF.delete(k)}
+  if(!fresh||done)v=await put(done);
+  R.d=JSON.parse(v.doc);R.base=structuredClone(R.d);Object.assign(R,{done:v.done,vendor:v.vendor,by:v.by});dirty=false;dropDraft();
   toast(done?'등록완료되었습니다.':'저장되었습니다.');draw();return true
  }catch(e){fail(e);return false}finally{busy=false}}
 async function finish(){const d=R.d,T=TYPES[d.type],miss=[],must=[];
@@ -301,11 +342,12 @@ async function finish(){const d=R.d,T=TYPES[d.type],miss=[],must=[];
  if(!Object.keys(F).some(k=>k.startsWith('ph_')))miss.push('이행 확인 사진 없음');
  const go=await ask('등록완료 처리할까요?',(miss.length?`<ul>${miss.map(m=>`<li>${E(m)}</li>`).join('')}</ul>`:'')+'<p>완료 후에는 협력사 계정으로 수정할 수 없습니다.</p>',[['취소',0],[miss.length?'그래도 완료':'등록완료',1,'main']]);
  if(go)await save(true)}
-async function leave(){if(dirty){const a=await ask('저장하지 않았습니다','<p>변경한 내용을 저장할까요?</p>',[['저장 안 함','n'],['저장','y','main']]);if(!a)return;if(a==='y'&&!await save(R.done))return;if(a==='n')dropDraft()}showList()}
+async function leave(go=showList){if(dirty){const a=await ask('저장하지 않았습니다','<p>변경한 내용을 저장할까요?</p>',[['저장 안 함','n'],['저장','y','main']]);if(!a)return;if(a==='y'&&!await save(R.done))return;if(a==='n')dropDraft()}go()}
 
 /* 서명창 */
-async function sign(k){const s=R.d.signs[k];let ink=false;
- const p=ask('서명',`<input type="text" id="sn" placeholder="성명" aria-label="성명" value="${E(s?.name||'')}" list="supers"><datalist id="supers">${[...new Set(Object.values(C.roles||{}).flatMap(r=>Array.isArray(r)?r:Object.values(r).flat()))].map(n=>`<option value="${E(n.replace(/ \(.*/,''))}">`).join('')}</datalist><canvas id="pad" aria-label="서명 그리기"></canvas><p class="info" style="margin:6px 0 0">손가락이나 마우스로 서명하세요.</p>`,
+async function sign(k){if(S.me.vendor&&!['s2','a1'].includes(k)){toast('원청 담당자가 본인 계정으로 서명하는 칸입니다.',true);return}
+ const s=R.d.signs[k];let ink=false;
+ const p=ask('서명',`<input type="text" id="sn" placeholder="성명" aria-label="성명" value="${E(s?.name||S.me.name||'')}" list="supers"><datalist id="supers">${[...new Set(Object.values(C.roles||{}).flatMap(r=>Array.isArray(r)?r:Object.values(r).flat()))].map(n=>`<option value="${E(n.replace(/ \(.*/,''))}">`).join('')}</datalist><canvas id="pad" aria-label="서명 그리기"></canvas><p class="info" style="margin:6px 0 0">손가락이나 마우스로 서명하세요.</p>`,
   [...(s?[['서명 삭제',()=>'del','danger']]:[]),['지우기',()=>{clear();return undefined}],['취소',0],['확인',()=>{const n=$('#sn').value.trim();if(!n){toast('성명을 입력하세요.',true);return}if(!ink){toast('서명을 그려 주세요.',true);return}return{n,img:trim()}},'main']]);
  const c=$('#pad'),b=c.getBoundingClientRect();c.width=b.width*2;c.height=b.height*2;const x=c.getContext('2d');x.scale(2,2);x.lineWidth=3;x.lineCap=x.lineJoin='round';x.strokeStyle='#111';
  let bx=[1e9,1e9,0,0],on=false;const clear=()=>{x.clearRect(0,0,c.width,c.height);ink=false;bx=[1e9,1e9,0,0]};
@@ -313,17 +355,50 @@ async function sign(k){const s=R.d.signs[k];let ink=false;
  c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);on=true;x.beginPath();x.moveTo(...at(e))};c.onpointermove=e=>{if(on){x.lineTo(...at(e));x.stroke();ink=true}};c.onpointerup=c.onpointercancel=()=>on=false;
  const trim=()=>{const w=bx[2]-bx[0]+12,h=bx[3]-bx[1]+12,o=document.createElement('canvas'),z=Math.min(1,300/w,120/h);o.width=w*z;o.height=h*z;o.getContext('2d').drawImage(c,(bx[0]-6)*2,(bx[1]-6)*2,w*2,h*2,0,0,o.width,o.height);return o.toDataURL('image/png')};
  const v=await p;if(!v)return;
- if(v==='del'){delete R.d.signs[k];delete F['sig_'+k]}else{R.d.signs[k]={name:v.n,at:Date.now(),h:mark(R.d)};F['sig_'+k]=v.img}
+ if(v==='del'){delete R.d.signs[k];delete F['sig_'+k]}else{R.d.signs[k]={name:v.n,at:Date.now(),h:mark(R.d),uid:S.me.uid,u:S.me.name||S.me.email||''};F['sig_'+k]=v.img}
  dirtyF.add('sig_'+k);touch();draw()}
 /* 사진 축소 */
 async function photo(i,file){try{const b=await createImageBitmap(file,{imageOrientation:'from-image'}),z=Math.min(1,1280/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*z;c.height=b.height*z;c.getContext('2d').drawImage(b,0,0,c.width,c.height);
-  F['ph_'+i]=c.toDataURL('image/jpeg',.74);dirtyF.add('ph_'+i);touch();draw()}catch{toast('이 사진은 열 수 없습니다. JPG 또는 PNG로 넣어 주세요.',true)}}
+  F['ph_'+i]=c.toDataURL('image/jpeg',.74);dirtyF.add('ph_'+i);(R.d.ph??={})[i]=1;touch();draw()}catch{toast('이 사진은 열 수 없습니다. JPG 또는 PNG로 넣어 주세요.',true)}}
 
 /* ══════ 출력 ══════ */
 async function print(){const v=await ask('출력할 서식',[['plan','계획서'],['check','체크리스트'],['photo','사진대지']].map(p=>`<label class="pick"><input type="checkbox" value="${p[0]}" checked>${p[1]}</label>`).join('')+'<p class="info" style="margin:8px 0 0">인쇄창에서 프린터를 “PDF로 저장”으로 바꾸면 PDF 파일로 저장됩니다.</p>',[['취소',0],['출력',()=>{const a=[...document.querySelectorAll('#dlg .pick input:checked')].map(i=>i.value);if(!a.length){toast('출력할 서식을 선택하세요.',true);return}return a},'main']]);
  if(!v)return;const m={plan:planSheet,check:checkSheet,photo:photoSheet};$('#print').innerHTML=v.map(k=>m[k](false)).join('');
  await Promise.all([...document.querySelectorAll('#print img')].map(i=>i.decode().catch(()=>{})));
  const t=document.title;document.title=[TYPES[R.d.type].plan,R.d.vendor,R.d.from].filter(Boolean).join('_').replace(/[\\/:*?"<>|]/g,'');window.print();setTimeout(()=>document.title=t,1000)}
+
+/* ══════ 회원관리 ══════ */
+const tel=p=>String(p||'').replace(/^(\d{3})(\d{3,4})(\d{4})$/,'$1-$2-$3');
+function showTeam(){nav('team');stop&&stop();stop=null;$('#main').innerHTML='<div class="team" id="team"></div>';drawTeam()}
+function drawTeam(){const n=Object.entries(S.joins).filter(([u,j])=>j.state!=='off'&&!S.mem[u]).length;$('#nWait').hidden=!n;$('#nWait').textContent=n;
+ const t=$('#team');if(!t)return;const J=Object.entries(S.joins),wait=J.filter(([u,j])=>j.state!=='off'&&!S.mem[u]),off=J.filter(([u,j])=>j.state==='off'&&!S.mem[u]);
+ const vs=[...new Set([...(C.vendors||[]).filter(v=>v!==HOST),...J.map(([,j])=>j.vendor).filter(v=>v!==HOST)])];
+ const pick=(u,m)=>`<select data-role="${E(u)}" id="r-${E(u)}" aria-label="권한">${vs.map(v=>`<option value="v:${E(v)}"${m.vendor===v?' selected':''}>협력사 · ${E(v)}</option>`).join('')}<option value="edit"${m.rank==='edit'&&!m.vendor||m.vendor===HOST?' selected':''}>원청 직원 (서명·수정)</option><option value="own"${m.rank==='own'?' selected':''}>원청 관리자</option>${m.rank==='view'?'<option value="view" selected>조회만</option>':''}</select>`;
+ t.innerHTML=`<h2>승인 대기 ${wait.length}명</h2>${wait.map(([u,j])=>`<div class="mem"><div><b>${E(j.name)}</b> <span class="m">${E(j.vendor)} · ${E(tel(j.phone))}</span></div><div class="row">${pick(u,{vendor:j.vendor})}<button class="main" data-ok="${E(u)}">승인</button><button data-off="${E(u)}">거절</button></div></div>`).join('')||'<p class="info">대기 중인 가입 신청이 없습니다.</p>'}
+ <h2>사용 중 ${Object.keys(S.mem).length}명</h2>${Object.entries(S.mem).map(([u,v])=>{const m=typeof v==='string'?{rank:v}:v,j=S.joins[u],me=u===S.me.uid;return `<div class="mem"><div><b>${E(m.name||j?.name||'이름 없음')}</b>${me?' (나)':''} <span class="m">${E(roleOf(m))}${j?' · '+E(tel(j.phone)):' · 상황판 계정'}</span></div>${me||!j?'':`<div class="row">${pick(u,m)}<button data-reset="${E(u)}">비밀번호 초기화</button><button class="danger" data-off="${E(u)}">차단</button></div>`}</div>`}).join('')}
+ ${off.length?`<h2>차단 ${off.length}명</h2>${off.map(([u,j])=>`<div class="mem"><div><b>${E(j.name)}</b> <span class="m">${E(j.vendor)} · ${E(tel(j.phone))}</span></div><div class="row">${pick(u,{vendor:j.vendor})}<button data-ok="${E(u)}">다시 허용</button></div></div>`).join('')}`:''}`}
+const roleVal=u=>{const v=document.getElementById('r-'+u).value,o={rank:v.startsWith('v:')?'edit':v,name:S.joins[u].name};if(v.startsWith('v:'))o.vendor=v.slice(2);return o};
+async function team(x){const u=x.ok||x.off||x.reset,j=S.joins[u];if(!j)return;try{
+ if(x.ok){const o=roleVal(u);if(o.rank==='own'&&!await ask('원청 관리자로 승인할까요?',`<p>${E(j.name)}님이 회원관리와 모든 계획서의 수정·삭제를 할 수 있게 됩니다.</p>`,[['취소',0],['승인',1,'main']]))return;await db.put({['members/'+u]:o,['joins/'+u+'/state']:null});toast(j.name+'님을 승인했습니다.')}
+ else if(x.off){if(!await ask(S.mem[u]?'접속을 차단할까요?':'가입을 거절할까요?',`<p>${E(j.name)}님은 더 이상 접속할 수 없습니다. 이미 작성한 계획서와 서명은 그대로 남고, 나중에 다시 허용할 수 있습니다.</p>`,[['취소',0],[S.mem[u]?'차단':'거절',1,'danger']]))return;await db.put({['members/'+u]:null,['joins/'+u+'/state']:'off'});toast('처리했습니다.')}
+ else{if(!await ask('비밀번호를 초기화할까요?',`<p>${E(j.name)}님은 지금 비밀번호로 접속할 수 없게 됩니다. <b>가입하기</b>에서 같은 휴대폰번호로 새 비밀번호를 정하면 승인 대기에 다시 나타납니다. 본인이 맞는지 확인하고 승인하세요.</p>`,[['취소',0],['초기화',1,'main']]))return;
+  const n=String(+await db.ver(j.phone)+1);await db.put({['members/'+u]:null,['joins/'+u]:null,['logins/'+j.phone]:n});toast('초기화했습니다. 본인에게 다시 가입하라고 알려 주세요.')}
+}catch(e){fail(e)}}
+async function myInfo(){const ph=S.joins[S.me.uid]?.phone||S.me.phone,a=await ask('내 정보',`<p><b>${E(S.me.name||'이름 없음')}</b><br>${E(roleOf(S.me))}<br>${E(ph?tel(ph):S.me.email||'')}</p>`,[...(DEMO?[]:[['로그아웃','out'],['비밀번호 변경','pw']]),['닫기',0,'main']]);
+ if(a==='out')return leave(()=>firebase.auth().signOut());
+ if(a!=='pw')return;
+ const v=await ask('비밀번호 변경','<input type="password" id="p0" placeholder="지금 비밀번호" aria-label="지금 비밀번호" autocomplete="current-password"><input type="password" id="p1" placeholder="새 비밀번호 (6자 이상)" aria-label="새 비밀번호" autocomplete="new-password"><input type="password" id="p2" placeholder="새 비밀번호 확인" aria-label="새 비밀번호 확인" autocomplete="new-password">',[['취소',0],['변경',()=>{const[a,b,c]=['p0','p1','p2'].map(i=>$('#'+i).value);if(b.length<6){toast('새 비밀번호는 6자 이상이어야 합니다.',true);return}if(b!==c){toast('새 비밀번호가 서로 다릅니다.',true);return}return[a,b]},'main']]);
+ if(!v)return;try{const u=firebase.auth().currentUser;await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,v[0]));await u.updatePassword(v[1]);toast('비밀번호를 변경했습니다.')}catch(e){/network/.test(e.code)?fail(e):toast(/weak/.test(e.code)?'더 긴 비밀번호를 사용하세요.':'지금 비밀번호가 맞지 않습니다.',true)}}
+/* 지난 계획서 불러오기 */
+async function load(){let l;try{l=rows(await db.recent()).filter(r=>r.type===R.d.type&&(!S.me.vendor||r.vendor===S.me.vendor)).slice(0,8)}catch(e){return fail(e)}
+ if(!l.length)return toast('불러올 지난 계획서가 없습니다.');
+ const i=await ask('지난 계획서 불러오기',`<p>작업내용을 가져옵니다. 날짜, 서명, 점검, 사진은 새로 입력합니다.</p>${l.map((r,i)=>`<label class="pick"><input type="radio" name="ld" value="${i}"${i?'':' checked'}><span>${E(r.date.slice(5).replace('-','.'))} ${E(r.d.task||'작업내용 없음')} · ${E(r.d.where)}</span></label>`).join('')}`,[['취소',null],['불러오기',()=>$('#dlg input[name=ld]:checked').value,'main']]);
+ if(i==null)return;const f=l[i].d;for(const k of['vendor','task','where','menText','men','work'])R.d[k]=structuredClone(f[k]);if(S.me.vendor)R.d.vendor=S.me.vendor;touch();draw()}
+async function more(){const o=[['닫기',null],...(canDel(R)?[['삭제','del','danger']]:[]),...(R.done&&S.me.rank==='own'?[['완료 취소','re']]:[]),['복사해서 새로 작성','copy','main']];
+ const a=await ask('더보기','',o);
+ if(a==='re')save(false);
+ else if(a==='copy'){if(dirty)return toast('먼저 저장한 뒤 복사하세요.',true);const d=structuredClone(R.d);Object.assign(d,{made:day(),from:day(),to:'',signs:{},fault:'',checks:d.checks.map(()=>''),caps:Array(6).fill(''),ph:{}});if(S.me.vendor)d.vendor=S.me.vendor;R={d,base:structuredClone(d)};F={};tab='plan';dirtyF.clear();dirty=true;scrollTo(0,0);draw();toast('작업내용을 복사했습니다. 서명, 점검, 사진은 비웠습니다.')}
+ else if(a==='del'&&await ask('이 계획서를 삭제할까요?','<p>사진과 서명까지 모두 지워지며 되돌릴 수 없습니다.</p>',[['취소',0],['삭제',1,'danger']]))try{await db.dropFiles(R.id);await db.delPlan(R.id);dropDraft();toast('삭제되었습니다.');showList()}catch(e){fail(e)}}
 
 /* ══════ 이벤트 ══════ */
 $('#main').addEventListener('input',e=>{const t=e.target,x=t.dataset;
@@ -332,33 +407,68 @@ $('#main').addEventListener('input',e=>{const t=e.target,x=t.dataset;
  if(x.k){R.d[x.k]=t.value;if(t.tagName==='TEXTAREA')grow(t);touch()}
  else if(x.men){R.d.men[x.men]=t.value;touch()}else if(x.cap){R.d.caps[x.cap]=t.value;touch()}});
 $('#main').addEventListener('change',e=>{const t=e.target,x=t.dataset;
- if(t.id==='fm'){if(t.value){S.month=t.value;watch()}}else if(t.id==='ft'){S.ft=t.value;drawList()}else if(t.id==='fv'){S.fv=t.value;drawList()}
+ if(t.id==='fm'){if(t.value){S.month=t.value;watch()}}else if(t.id==='fv'){S.fv=t.value;drawList()}
+ else if(x.role&&S.mem[x.role]){const u=x.role,o=roleVal(u);(async()=>{if(await ask('권한을 바꿀까요?',`<p>${E(o.name)}님을 <b>${E(roleOf(o))}</b>(으)로 바꿉니다.</p>`,[['취소',0],['변경',1,'main']]))try{await db.put({['members/'+u]:o});toast('변경했습니다.')}catch(e){fail(e)}drawTeam()})()}
  else if(x.ck){R.d.checks[x.ck]=t.checked?t.value:'';document.querySelectorAll(`[data-ck="${x.ck}"]`).forEach(o=>{if(o!==t)o.checked=false});touch()}
  else if(x.ph&&t.files[0])photo(+x.ph,t.files[0])});
 $('#main').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
- if(x.new)open({d:blank(x.new)});
+ if(x.new)open({d:blank(x.new)});else if(x.ok||x.off||x.reset)team(x);else if(b.id==='load')load();else if(b.id==='moreB')more();
  else if(x.open){const r=S.rows.find(r=>r.id===x.open);if(r)open({...r,d:structuredClone(r.d)})}
  else if(x.tab){tab=x.tab;draw();scrollTo(0,0)}else if(x.sig)sign(x.sig);
- else if(x.del){delete F['ph_'+x.del];dirtyF.add('ph_'+x.del);touch();draw()}
- else if(b.id==='back')leave();else if(b.id==='save')save(!!R.done);else if(b.id==='done')finish();else if(b.id==='reopen')save(false);else if(b.id==='prt')print();
+ else if(x.del){delete F['ph_'+x.del];dirtyF.add('ph_'+x.del);delete R.d.ph?.[x.del];touch();draw()}
+ else if(b.id==='back')leave();else if(b.id==='save')save(!!R.done);else if(b.id==='done')finish();else if(b.id==='prt')print();
  else if(b.id==='more'){R.d.caps.push(...Array(6).fill(''));touch();draw()}
- else if(b.id==='copy'){if(dirty){toast('먼저 저장한 뒤 복사하세요.',true);return}const d=structuredClone(R.d);Object.assign(d,{made:day(),from:day(),to:'',signs:{},fault:'',checks:d.checks.map(()=>''),caps:Array(6).fill(''),nph:0});if(S.me.rank==='edit'&&S.me.vendor)d.vendor=S.me.vendor;R={d};F={};tab='plan';dirtyF.clear();dirty=true;draw();toast('내용을 복사했습니다. 서명·점검·사진은 비웠습니다.')}
- else if(b.id==='del'){if(await ask('이 계획서를 삭제할까요?','<p>사진과 서명까지 모두 지워지며 되돌릴 수 없습니다.</p>',[['취소',0],['삭제',1,'danger']]))try{await db.dropFiles(R.id);await db.setPlan(R.id,null);dropDraft();toast('삭제되었습니다.');showList()}catch(e){fail(e)}}
- else if(b.id==='form0'){const k=await ask('빈 양식 출력','<p>출력할 양식을 고르세요.</p>',Object.entries(TYPES).map(([k,t])=>[t.name,k,'main']));if(!k)return;const d=blank(k);Object.assign(d,{made:'',from:'',vendor:''});R={d};F={};await print();R=null}});
+});
+$('#nList').onclick=()=>R?leave():showList();$('#nTeam').onclick=()=>R?leave(showTeam):showTeam();$('#nMe').onclick=myInfo;
 addEventListener('beforeunload',e=>{if(dirty&&!DEMO)e.preventDefault()});
 
 /* ══════ 접속 ══════ */
-const show=v=>{for(const i of['auth','wait','main','top'])$('#'+i).hidden=!v.includes(i)};
-function enter(me){const first=!S.me;S.me=me;show(['main','top']);$('#who').textContent=[me.name||me.email,{own:'원청 관리자',edit:me.vendor||'협력사',view:'조회'}[me.rank]].filter(Boolean).join(' · ');if(first)showList()}
-if(DEMO){$('#demo').hidden=false;
+const show=v=>{for(const i of['auth','join','wait','main','top'])$('#'+i).hidden=!v.includes(i)};
+let tstop=null;
+function enter(me){const first=!S.me,ch=S.me&&(S.me.rank!==me.rank||S.me.vendor!==me.vendor);S.me=me;show(['main','top']);
+ if(me.rank==='own'&&!tstop)tstop=db.team((m,j)=>{S.mem=m;S.joins=j;drawTeam()});if(me.rank!=='own'&&tstop){tstop();tstop=null}
+ if(first||ch)showList()}
+const quit=()=>{stop&&stop();stop=null;tstop&&tstop();tstop=null;S.me=null;S.mem={};S.joins={};R=null;dirty=false;$('#main').innerHTML='';$('#print').innerHTML='';if($('#dlg').open)$('#dlg').close()};
+const err=(i,m)=>{const e=$(i);e.hidden=!m;e.textContent=m||''};
+const digits=s=>s.replace(/\D/g,''),mail=(p,v)=>p+'-'+v+'@'+C.firebase.authDomain;
+/* 가입 화면. half=계정은 만들어졌고 이름·업체만 남은 경우 */
+function joinForm(msg,phone,half){show(['join']);$('#jt').textContent=half?'이름과 업체를 입력하세요':'가입하기';$('#jm').hidden=!msg;$('#jm').textContent=msg||'';$('#jacc').hidden=!!half;for(const i of['jp','j1','j2'])$('#'+i).required=!half;if(phone)$('#jp').value=phone;err('#jerr')}
+$('#jv').innerHTML='<option value="">선택하세요</option>'+(C.vendors||[]).map(v=>`<option>${E(v)}</option>`).join('')+'<option value="*">목록에 없음 (직접 입력)</option>';
+$('#jv').onchange=()=>{const o=$('#jv').value==='*';$('#jv2').hidden=!o;$('#jv2').required=o};
+$('#goJoin').onclick=()=>joinForm('',/@/.test($('#em').value)?'':digits($('#em').value));
+if(DEMO){$('#demo').hidden=false;$('#goLogin').onclick=()=>{};
  for(const[k,task,where,vendor]of[['high','(예시) 이동식 틀비계 조립','2구간 공동주택2',C.vendors?.[1]||'협력사'],['fire','(예시) 강관 용단','1구간 의료시설',C.vendors?.[1]||'협력사']]){const d=blank(k);Object.assign(d,{vendor,task,where});mem.plans['ex-'+k]={type:k,date:d.from,vendor,by:'demo',at:1,rev:1,done:false,doc:JSON.stringify(d)}}
- enter({uid:'demo',rank:'own',name:'연습'});$('#out').hidden=true
-}else if(!window.firebase){show(['auth']);$('#aerr').hidden=false;$('#aerr').textContent='인터넷 연결을 확인하고 새로고침하세요.'}
-else{firebase.initializeApp(C.firebase);let off=null;
- firebase.auth().onAuthStateChanged(u=>{off&&off();off=null;stop&&stop();stop=null;S.me=null;R=null;dirty=false;$('#main').innerHTML='';$('#print').innerHTML='';if(!u){show(['auth']);return}
-  const m=ref('members/'+u.uid),h=m.on('value',s=>{const v=s.val();if(!v){S.me=null;stop&&stop();show(['wait']);return}enter({uid:u.uid,email:u.email,...(typeof v==='string'?{rank:v}:v)})},()=>show(['wait']));off=()=>m.off('value',h)});
- $('#auth').onsubmit=async e=>{e.preventDefault();$('#aerr').hidden=true;try{await firebase.auth().signInWithEmailAndPassword($('#em').value.trim(),$('#pw').value);$('#pw').value=''}catch(x){$('#aerr').hidden=false;$('#aerr').textContent=/network/.test(x.code)?'인터넷 연결을 확인하세요.':/too-many/.test(x.code)?'시도가 많아 잠시 막혔습니다. 몇 분 뒤 다시 하세요.':'이메일 또는 비밀번호가 맞지 않습니다.'}};
- const out=async()=>{if(dirty){const a=await ask('저장하지 않았습니다','<p>저장하지 않고 로그아웃할까요?</p>',[['취소',0],['로그아웃',1,'danger']]);if(!a)return}dirty=false;firebase.auth().signOut()};$('#out').onclick=out;$('#wout').onclick=out}
+ mem.members={demo:{rank:'own',name:'연습'},u2:{rank:'edit',vendor:C.vendors?.[1],name:'예시 소장'}};mem.joins={u1:{name:'예시 신청자',vendor:C.vendors?.[1],phone:'01000000001',at:1},u2:{name:'예시 소장',vendor:C.vendors?.[1],phone:'01000000002',at:1}};
+ enter({uid:'demo',rank:'own',name:'연습'})
+}else if(!window.firebase){show(['auth']);err('#aerr','인터넷 연결을 확인하고 새로고침하세요.')}
+else{firebase.initializeApp(C.firebase);const auth=firebase.auth();let off=null,joining=false,note=null;
+ const phoneOf=u=>(u.email.match(/^(01\d{8,9})-(\d+)@/)||[]);
+ const saveJoin=async(u,phone)=>{const v=$('#jv').value;await ref('joins/'+u.uid).set({name:$('#jn').value.trim(),vendor:v==='*'?$('#jv2').value.trim():v,phone,at:Date.now()})};
+ const follow=u=>{off&&off();const[,phone,ver]=phoneOf(u),m=ref('members/'+u.uid),j=ref('joins/'+u.uid);let mv,jv,n=0;
+  const go=async()=>{const t=++n;if(mv){const v=typeof mv==='string'?{rank:mv}:mv;return enter({...v,uid:u.uid,email:u.email,phone})}
+   if(mv===undefined||jv===undefined||joining)return;if(S.me)quit();
+   if(!phone){show(['wait']);$('#wt').textContent='접속 권한이 없습니다';$('#wm').textContent='이 계정('+u.email+')에는 권한이 없습니다. 원청 안전관리자에게 문의하세요.';return}
+   if(jv){show(['wait']);$('#wt').textContent=jv.state==='off'?'접속이 차단되었습니다':'승인을 기다리는 중입니다';$('#wm').textContent=jv.state==='off'?'원청 안전관리자에게 문의하세요.':jv.name+'님의 가입 신청이 접수되었습니다. 원청 안전관리자가 승인하면 이 화면이 자동으로 바뀝니다.';return}
+   try{const now=await db.ver(phone);if(t!==n)return;if(now!==ver){note=phone;await auth.signOut()}else joinForm('가입 신청이 끝나지 않았습니다.',phone,true)}catch(e){fail(e)}};
+  follow.go=go;const bad=()=>{mv=null;jv=null;go()};
+  const a=m.on('value',s=>{mv=s.val();go()},bad),b=j.on('value',s=>{jv=s.val();go()},bad);off=()=>{n++;m.off('value',a);j.off('value',b)}};
+ auth.onAuthStateChanged(u=>{off&&off();off=null;quit();if(u)return follow(u);
+  if(note){joinForm('비밀번호가 초기화되었습니다. 새 비밀번호를 정해 다시 신청하세요.',note);note=null}else show(['auth'])});
+ const why=x=>/network/.test(x.code)?'인터넷 연결을 확인하세요.':/too-many/.test(x.code)?'시도가 많아 잠시 막혔습니다. 몇 분 뒤 다시 하세요.':/operation-not-allowed|admin-restricted/.test(x.code)?'지금은 가입할 수 없습니다. 원청 안전관리자에게 알려 주세요.':/weak/.test(x.code)?'더 긴 비밀번호를 사용하세요.':'';
+ $('#auth').onsubmit=async e=>{e.preventDefault();err('#aerr');const id=$('#em').value.trim(),b=e.submitter;if(b)b.disabled=true;let ver='0';try{let m=id;
+   if(!id.includes('@')){const p=digits(id);if(!/^01\d{8,9}$/.test(p)){err('#aerr','휴대폰번호를 확인하세요.');return}ver=await db.ver(p);m=mail(p,ver)}
+   await auth.signInWithEmailAndPassword(m,$('#pw').value);$('#pw').value=''}
+  catch(x){err('#aerr',why(x)||(ver!=='0'?'비밀번호가 맞지 않습니다. 초기화를 받은 뒤 아직 새로 정하지 않았다면 [가입하기]에서 새 비밀번호를 정하세요.':'휴대폰번호 또는 비밀번호가 맞지 않습니다.'))}finally{if(b)b.disabled=false}};
+ $('#join').onsubmit=async e=>{e.preventDefault();err('#jerr');const b=e.submitter;if(!$('#jn').value.trim())return err('#jerr','이름을 입력하세요.');if($('#jv').value==='*'&&!$('#jv2').value.trim())return err('#jerr','업체명을 입력하세요.');
+  if(b)b.disabled=true;joining=true;try{const cur=auth.currentUser;
+   if(cur)await saveJoin(cur,phoneOf(cur)[1]);
+   else{const p=digits($('#jp').value);if(!/^01\d{8,9}$/.test(p))return err('#jerr','휴대폰번호를 확인하세요.');if($('#j1').value!==$('#j2').value)return err('#jerr','비밀번호가 서로 다릅니다.');
+    const c=await auth.createUserWithEmailAndPassword(mail(p,await db.ver(p)),$('#j1').value);await saveJoin(c.user,p)}
+   $('#j1').value=$('#j2').value=''}
+  catch(x){console.error(x);err('#jerr',/already/.test(x.code)?'이미 가입된 번호입니다. 비밀번호를 잊었으면 원청 안전관리자에게 초기화를 요청하세요.':why(x)||'신청하지 못했습니다. 잠시 뒤 다시 시도하세요.')}
+  finally{joining=false;if(b)b.disabled=false;if(auth.currentUser&&follow.go)follow.go()}};
+ $('#goLogin').onclick=()=>{if(auth.currentUser)auth.signOut();else show(['auth'])};
+ $('#wout').onclick=()=>auth.signOut()}
 }
 </script>
 </body>

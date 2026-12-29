@@ -3,7 +3,7 @@
     "field": {
       "$code": {
         "members": {
-          ".read": "auth != null",
+          ".read": "auth != null && (root.child('field').child($code).child('members').child(auth.uid).exists() || !data.exists())",
           "$uid": {
             ".write": "auth != null && (root.child('field').child($code).child('members').child(auth.uid).child('rank').val() === 'own' || root.child('field').child($code).child('members').child(auth.uid).val() === 'own' || (!root.child('field').child($code).child('members').exists() && $uid === auth.uid))",
             ".validate": "(newData.isString() && newData.val().matches(/^(own|edit|view)$/)) || newData.hasChild('rank')",
@@ -18,7 +18,8 @@
             },
             "$o": {
               ".validate": false
-            }
+            },
+            ".read": "auth != null && $uid === auth.uid"
           }
         },
         "entries": {
@@ -161,7 +162,7 @@
             "date"
           ],
           "$id": {
-            ".write": "auth != null && ((root.child('field').child($code).child('members').child(auth.uid).val() === 'own' || root.child('field').child($code).child('members').child(auth.uid).child('rank').val() === 'own') || ((root.child('field').child($code).child('members').child(auth.uid).val() === 'edit' || root.child('field').child($code).child('members').child(auth.uid).child('rank').val() === 'edit') && (!data.exists() || (data.child('by').val() === auth.uid && data.child('done').val() !== true)) && (!newData.exists() || !root.child('field').child($code).child('members').child(auth.uid).child('vendor').exists() || newData.child('vendor').val() === root.child('field').child($code).child('members').child(auth.uid).child('vendor').val())))",
+            ".write": "auth != null && ((root.child('field').child($code).child('members').child(auth.uid).val() === 'own' || root.child('field').child($code).child('members').child(auth.uid).child('rank').val() === 'own') || ((root.child('field').child($code).child('members').child(auth.uid).val() === 'edit' || root.child('field').child($code).child('members').child(auth.uid).child('rank').val() === 'edit') && data.child('done').val() !== true && ((!newData.exists() && data.child('by').val() === auth.uid) || (newData.exists() && (!root.child('field').child($code).child('members').child(auth.uid).child('vendor').exists() || (newData.child('vendor').val() === root.child('field').child($code).child('members').child(auth.uid).child('vendor').val() && (!data.exists() || data.child('vendor').val() === root.child('field').child($code).child('members').child(auth.uid).child('vendor').val())))))))",
             ".validate": "newData.hasChildren(['type','date','vendor','by','at','rev','done','doc'])",
             "type": {
               ".validate": "newData.isString() && newData.val().matches(/^(high|fire|conf)$/)"
@@ -195,10 +196,44 @@
         "planFiles": {
           "$id": {
             ".read": "auth != null && root.child('field').child($code).child('members').child(auth.uid).exists()",
-            ".write": "auth != null && ((root.child('field').child($code).child('members').child(auth.uid).val() === 'own' || root.child('field').child($code).child('members').child(auth.uid).child('rank').val() === 'own') || ((root.child('field').child($code).child('members').child(auth.uid).val() === 'edit' || root.child('field').child($code).child('members').child(auth.uid).child('rank').val() === 'edit') && root.child('field').child($code).child('plans').child($id).child('by').val() === auth.uid && root.child('field').child($code).child('plans').child($id).child('done').val() !== true))",
+            ".write": "auth != null && ((root.child('field').child($code).child('members').child(auth.uid).val() === 'own' || root.child('field').child($code).child('members').child(auth.uid).child('rank').val() === 'own') || ((root.child('field').child($code).child('members').child(auth.uid).val() === 'edit' || root.child('field').child($code).child('members').child(auth.uid).child('rank').val() === 'edit') && root.child('field').child($code).child('plans').child($id).child('by').val() === auth.uid && root.child('field').child($code).child('plans').child($id).child('done').val() !== true && !newData.exists()))",
             "$k": {
-              ".validate": "$k.matches(/^(sig_(s1|s2|a[1-5])|ph_[0-9]{1,2})$/) && newData.isString() && newData.val().length <= 900000 && newData.val().matches(/^data:image\\/(png|jpeg);base64,/)"
+              ".validate": "$k.matches(/^(sig_(s1|s2|a[1-5])|ph_[0-9]{1,2})$/) && newData.isString() && newData.val().length <= 900000 && newData.val().matches(/^data:image\\/(png|jpeg);base64,/)",
+              ".write": "auth != null && (root.child('field').child($code).child('members').child(auth.uid).val() === 'edit' || root.child('field').child($code).child('members').child(auth.uid).child('rank').val() === 'edit') && root.child('field').child($code).child('plans').child($id).exists() && root.child('field').child($code).child('plans').child($id).child('done').val() !== true && (!root.child('field').child($code).child('members').child(auth.uid).child('vendor').exists() || (root.child('field').child($code).child('plans').child($id).child('vendor').val() === root.child('field').child($code).child('members').child(auth.uid).child('vendor').val() && $k.matches(/^(sig_(s2|a1)|ph_[0-9]{1,2})$/)))"
             }
+          }
+        },
+        "joins": {
+          ".read": "auth != null && (root.child('field').child($code).child('members').child(auth.uid).val() === 'own' || root.child('field').child($code).child('members').child(auth.uid).child('rank').val() === 'own')",
+          "$uid": {
+            ".read": "auth != null && $uid === auth.uid",
+            ".write": "auth != null && ((root.child('field').child($code).child('members').child(auth.uid).val() === 'own' || root.child('field').child($code).child('members').child(auth.uid).child('rank').val() === 'own') || ($uid === auth.uid && !data.exists() && newData.exists() && !newData.child('state').exists() && !root.child('field').child($code).child('members').child(auth.uid).exists() && ((!root.child('field').child($code).child('logins').child(newData.child('phone').val()).exists() && auth.token.email === newData.child('phone').val() + '-0@hdc-safety-board-pmc.firebaseapp.com') || auth.token.email === newData.child('phone').val() + '-' + root.child('field').child($code).child('logins').child(newData.child('phone').val()).val() + '@hdc-safety-board-pmc.firebaseapp.com')))",
+            ".validate": "newData.hasChildren(['name','vendor','phone','at'])",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20"
+            },
+            "vendor": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60"
+            },
+            "phone": {
+              ".validate": "newData.isString() && newData.val().matches(/^01[0-9]{8,9}$/)"
+            },
+            "at": {
+              ".validate": "newData.isNumber()"
+            },
+            "state": {
+              ".validate": "newData.val() === 'off'"
+            },
+            "$o": {
+              ".validate": false
+            }
+          }
+        },
+        "logins": {
+          "$phone": {
+            ".read": true,
+            ".write": "auth != null && (root.child('field').child($code).child('members').child(auth.uid).val() === 'own' || root.child('field').child($code).child('members').child(auth.uid).child('rank').val() === 'own')",
+            ".validate": "$phone.matches(/^01[0-9]{8,9}$/) && newData.isString() && newData.val().matches(/^[0-9]{1,3}$/)"
           }
         },
         "$rest": {
