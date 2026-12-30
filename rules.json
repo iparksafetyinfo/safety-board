@@ -198,8 +198,8 @@
             ".read": "auth != null && root.child('field').child($code).child('members').child(auth.uid).exists()",
             ".write": "auth != null && ((root.child('field').child($code).child('members').child(auth.uid).val() === 'own' || root.child('field').child($code).child('members').child(auth.uid).child('rank').val() === 'own') || ((root.child('field').child($code).child('members').child(auth.uid).val() === 'edit' || root.child('field').child($code).child('members').child(auth.uid).child('rank').val() === 'edit') && root.child('field').child($code).child('plans').child($id).child('by').val() === auth.uid && root.child('field').child($code).child('plans').child($id).child('done').val() !== true && !newData.exists()))",
             "$k": {
-              ".validate": "$k.matches(/^(sig_(s1|s2|a[1-5])|ph_[0-9]{1,2})$/) && newData.isString() && newData.val().length <= 900000 && newData.val().matches(/^data:image\\/(png|jpeg);base64,/)",
-              ".write": "auth != null && (root.child('field').child($code).child('members').child(auth.uid).val() === 'edit' || root.child('field').child($code).child('members').child(auth.uid).child('rank').val() === 'edit') && root.child('field').child($code).child('plans').child($id).exists() && root.child('field').child($code).child('plans').child($id).child('done').val() !== true && (!root.child('field').child($code).child('members').child(auth.uid).child('vendor').exists() || (root.child('field').child($code).child('plans').child($id).child('vendor').val() === root.child('field').child($code).child('members').child(auth.uid).child('vendor').val() && $k.matches(/^(sig_(s2|a1)|ph_[0-9]{1,2})$/)))"
+              ".validate": "($k === 'by_s1' && newData.isString() && newData.val().length <= 128) || ($k.matches(/^(sig_(s1|s2|a[1-5])|ph_[0-9]{1,2})$/) && newData.isString() && newData.val().length <= 900000 && newData.val().matches(/^data:image\\/(png|jpeg);base64,/))",
+              ".write": "auth != null && (root.child('field').child($code).child('members').child(auth.uid).val() === 'edit' || root.child('field').child($code).child('members').child(auth.uid).child('rank').val() === 'edit') && root.child('field').child($code).child('plans').child($id).exists() && root.child('field').child($code).child('plans').child($id).child('done').val() !== true && (!root.child('field').child($code).child('members').child(auth.uid).child('vendor').exists() || (root.child('field').child($code).child('plans').child($id).child('vendor').val() === root.child('field').child($code).child('members').child(auth.uid).child('vendor').val() && ($k.matches(/^(sig_(s2|a1)|ph_[0-9]{1,2})$/) || ($k === 'by_s1' && (data.exists() || !data.parent().child('sig_s1').exists()) && (!newData.exists() || root.child('field').child($code).child('autosign').child(newData.val()).child('v').val() === '')) || ($k === 'sig_s1' && ((!newData.exists() && data.parent().child('by_s1').exists()) || (newData.exists() && newData.parent().child('by_s1').isString() && root.child('field').child($code).child('autosign').child(newData.parent().child('by_s1').val()).child('img').val() === newData.val()))))))"
             }
           }
         },
@@ -267,6 +267,25 @@
             ".validate": "newData.hasChildren(['v'])",
             "v": {
               ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60"
+            },
+            "$o": {
+              ".validate": false
+            }
+          }
+        },
+        "autosign": {
+          ".read": "auth != null && root.child('field').child($code).child('members').child(auth.uid).exists()",
+          "$uid": {
+            ".write": "auth != null && (($uid === auth.uid && root.child('field').child($code).child('members').child(auth.uid).exists()) || ((root.child('field').child($code).child('members').child(auth.uid).val() === 'own' || root.child('field').child($code).child('members').child(auth.uid).child('rank').val() === 'own') && !newData.exists()))",
+            ".validate": "newData.hasChildren(['n','v','img']) && $uid === auth.uid",
+            "n": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val() === root.child('field').child($code).child('members').child(auth.uid).child('name').val()"
+            },
+            "v": {
+              ".validate": "newData.isString() && ((newData.val() === '' && !root.child('field').child($code).child('members').child(auth.uid).child('vendor').exists()) || newData.val() === root.child('field').child($code).child('members').child(auth.uid).child('vendor').val())"
+            },
+            "img": {
+              ".validate": "newData.isString() && newData.val().length <= 200000 && newData.val().matches(/^data:image\\/png;base64,/)"
             },
             "$o": {
               ".validate": false
