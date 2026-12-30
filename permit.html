@@ -34,6 +34,7 @@ main{max-width:1180px;margin:0 auto;padding:22px 16px 110px}
 .agree{font-size:14px;margin:4px 0}.agree summary{cursor:pointer;padding:8px 0}.agree p{margin:0;color:var(--sub)}
 .mem{background:#fff;border-radius:6px;padding:12px 16px;margin-bottom:8px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
 .mem .m{color:var(--sub);font-size:14px}.mem .row{display:flex;gap:8px;flex-wrap:wrap}.mem select{height:42px;border:1px solid #9b9ca0;border-radius:4px;background:#fff;padding:0 8px;font-size:15px}
+.team h2 button{margin-left:8px;font-size:14px}
 .team h2{font-size:18px;margin:22px 0 10px}
 .mpick{max-height:46vh;overflow:auto;border-top:1px solid var(--line)}.mpick label[hidden]{display:none}.mysig{height:60px;max-width:100%;object-fit:contain;border:1px solid var(--line);padding:4px}
 dialog textarea{width:100%;border:1px solid #9b9ca0;border-radius:4px;padding:10px;font-size:16px}#pickM{min-height:32px;padding:0 8px;font-size:12px;margin-top:5px}
@@ -47,9 +48,10 @@ dialog{max-height:94vh;overflow:auto}
 .new small{display:block;font-weight:400;font-size:13px;color:#cfd0d2}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
 .bar input,.bar select{height:42px;border:1px solid #9b9ca0;border-radius:4px;background:#fff;padding:0 10px;font-size:15px}
+.bar input[type=month]{min-width:150px}
 .bar .q{flex:1 1 180px}
 .list{background:#fff;border-radius:6px;overflow:hidden}
-.li{display:grid;grid-template-columns:100px 50px 130px 1fr 240px 84px;gap:12px;align-items:center;width:100%;border:0;border-bottom:1px solid #e2e3e5;border-radius:0;text-align:left;padding:12px 16px;font-weight:400;min-height:56px;background:#fff}
+.li{display:grid;grid-template-columns:100px 50px 130px 1fr 290px 84px;gap:12px;align-items:center;width:100%;border:0;border-bottom:1px solid #e2e3e5;border-radius:0;text-align:left;padding:12px 16px;font-weight:400;min-height:56px;background:#fff}
 .li:hover{background:#f5f6f7}.li b{font-weight:700}.li .m{color:var(--sub);font-size:13px}
 .bad{color:var(--red);font-weight:700}
 .st{justify-self:end;font-size:13px;font-weight:700;padding:3px 9px;border-radius:3px;background:#e4e5e7}
@@ -58,6 +60,7 @@ dialog{max-height:94vh;overflow:auto}
 /* 편집 도구 */
 .tools{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;align-items:center}
 .tabs{display:flex;gap:6px;margin-right:auto}.tabs button{padding:0 14px}.tabs .on{background:var(--ink);color:#fff}
+.info:empty{display:none}
 .info{margin:0 0 12px;color:var(--sub);font-size:14px}.info.warn{color:var(--amber);font-weight:500}
 /* ── 양식 ── */
 .sheet{background:#fff;width:210mm;max-width:100%;margin:0 auto;padding:10mm 9mm;font-size:12.5px;line-height:1.4}
@@ -67,6 +70,7 @@ dialog{max-height:94vh;overflow:auto}
 .g>*{border-right:1px solid #a4a5a8;border-bottom:1px solid #a4a5a8}
 .g4{grid-template-columns:17.5% 32.5% 18.5% 31.5%}.g2{grid-template-columns:17.5% 1fr}
 .l{background:#d9d9d9;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5px 4px;min-height:38px}
+.l{word-break:keep-all}
 .l small{font-weight:400;font-size:10.5px}
 .v{display:flex;align-items:center;position:relative}
 .v input,.v textarea,.v select{width:100%;border:0;background:#fffbea;padding:6px 8px;height:100%;min-height:36px;border-radius:0;resize:none;display:block}
@@ -124,7 +128,7 @@ canvas{width:100%;height:190px;border:1px solid #9b9ca0;touch-action:none;displa
  .top img{display:none}.top button{padding:0 10px}
  .mem{grid-template-columns:1fr}
  .sheet{padding:14px 10px;font-size:14px}.hd{grid-template-columns:86px 1fr}.hd img{width:80px}.hd h2{font-size:19px;text-align:right}.hd>:last-child:not(h2){display:none}
- .g4{grid-template-columns:104px 1fr}.g2{grid-template-columns:1fr}.g2 .l br{display:none}
+ .g4{grid-template-columns:88px 1fr}.g2{grid-template-columns:1fr}.g2 .l br{display:none}
  .v input,.v textarea,.men input{font-size:16px;min-height:44px}.men{grid-template-columns:1fr 1fr}.men>div,.men>div:nth-child(n+5){border-bottom:1px solid #a4a5a8}.men>div:nth-child(2n){border-right:0}
  .g3{grid-template-columns:1fr auto}.g3 .l{grid-column:1/-1}.g3 .c{font-size:13px}.fault{grid-template-columns:1fr}
  .appr{grid-template-columns:104px 1fr}.appr .l,.appr .sg{font-size:14px}.appr .sg{flex-wrap:nowrap;justify-content:space-between}.appr .sg span{flex:0 1 auto}
@@ -132,7 +136,9 @@ canvas{width:100%;height:190px;border:1px solid #9b9ca0;touch-action:none;displa
  .ck{grid-template-columns:34px 1fr 1fr}.ck .h{display:none}.ck .b{grid-column:2/-1;justify-content:flex-start;text-align:left;font-size:14px;white-space:normal}.ck .t{grid-column:1/-1;font-size:14px}
  .ck label{gap:6px;font-size:13px;white-space:nowrap}.ck{grid-template-columns:1fr 1fr 1fr}.ck .n{grid-column:1/2}.ck label em{display:inline}
  .pic{height:52vw}.cap input{font-size:16px}
- .tools button{padding:0 11px;font-size:14px}
+ .tools button{padding:0 11px;font-size:14px}main{padding-top:10px}.tools{padding:6px 0}.info{margin-bottom:8px}
+ .bar input[type=month],.bar select{flex:1 1 130px;width:0}.v input{letter-spacing:-.03em}.v .dt span{display:none}
+ .v .dt input+span+input{border-top:1px dashed #c9cacd}
 }
 @page{size:A4 portrait;margin:9mm 9mm}
 @media print{
@@ -203,17 +209,18 @@ const C=window.FIELD||{field:{code:'DEMO',name:'',},vendors:[],roles:{}},$=s=>do
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const DEMO=new URLSearchParams(location.search).has('demo');
 const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const S={me:null,rows:[],month:day().slice(0,7),fv:'',fq:'',mem:{},joins:{},sig:null,wk:{}};
+const S={me:null,rows:[],month:day().slice(0,7),fv:'',fq:'',mem:{},joins:{},sig:null,wk:{},ven:{}};
+const VEN=()=>[...new Set([...(C.vendors||[]),...Object.values(S.ven).map(x=>x.v)])];
 const HOST=C.submission?.exempt?.[0]||C.vendors?.[0]||'원청';
 let R=null,F={},tab='plan',dirty=false,dirtyF=new Set(),stop=null,busy=false,page='list';
 
 /* ══════ 저장소 ══════ */
-const mem={plans:{},files:{},members:{},joins:{},logins:{},workers:{},mysign:{}};
+const mem={plans:{},files:{},members:{},joins:{},logins:{},workers:{},mysign:{},vendors:{}};
 const root=()=>'field/'+C.field.code,ref=p=>firebase.database().ref(root()+'/'+p);
 const db={
  watch(m,cb,err){
-  if(DEMO){const f=()=>cb(Object.fromEntries(Object.entries(mem.plans).filter(([,v])=>v.date.startsWith(m))));db.ping=f;f();return()=>{}}
-  const q=ref('plans').orderByChild('date').startAt(m+'-01').endAt(m+'-31'),h=q.on('value',s=>cb(s.val()||{}),err);return()=>q.off('value',h)},
+  if(DEMO){const f=()=>cb(mem.plans);db.ping=f;f();return()=>{}}
+  const q=ref('plans').orderByChild('date').startAt(back(m)+'-01').endAt(m+'-31'),h=q.on('value',s=>cb(s.val()||{}),err);return()=>q.off('value',h)},
  async plan(id){return DEMO?mem.plans[id]||null:(await ref('plans/'+id).get()).val()},
  async files(id){return DEMO?{...mem.files[id]}:(await ref('planFiles/'+id).get()).val()||{}},
  id(){return DEMO?'d'+Date.now():ref('plans').push().key},
@@ -224,7 +231,8 @@ const db={
  async recent(){if(DEMO)return mem.plans;return(await ref('plans').orderByChild('date').limitToLast(80).get()).val()||{}},
  team(cb){if(DEMO){db.tping=()=>cb(mem.members,mem.joins);db.tping();return()=>{}}
   const a=ref('members'),b=ref('joins');let m=null,j=null;const f=()=>m&&j&&cb(m,j),h=a.on('value',s=>{m=s.val()||{};f()},fail),g=b.on('value',s=>{j=s.val()||{};f()},fail);return()=>{a.off('value',h);b.off('value',g)}},
- async put(o){if(DEMO){for(const[p,v]of Object.entries(o)){const k=p.split('/');let t=mem;while(k.length>1){const n=k.shift();t=t[n]??={}}v===null?delete t[k[0]]:t[k[0]]=v}db.tping&&db.tping()}else await firebase.database().ref(root()).update(o)},
+ async put(o){if(DEMO){for(const[p,v]of Object.entries(o)){const k=p.split('/');let t=mem;while(k.length>1){const n=k.shift();t=t[n]??={}}v===null?delete t[k[0]]:t[k[0]]=v}db.tping&&db.tping();db.vping&&db.vping()}else await firebase.database().ref(root()).update(o)},
+ vendors(cb){if(DEMO){db.vping=()=>cb(mem.vendors);db.vping()}else ref('vendors').on('value',s=>cb(s.val()||{}),e=>console.error(e))},
  async one(p){if(DEMO){let t=mem;for(const k of p.split('/'))t=t?.[k];return t??null}return(await ref(p).get()).val()},
  async ver(p){return DEMO?mem.logins[p]||'0':(await ref('logins/'+p).get()).val()||'0'},
  async setFile(id,k,v){if(DEMO){(mem.files[id]??={});v?mem.files[id][k]=v:delete mem.files[id][k]}else await ref('planFiles/'+id+'/'+k).set(v)},
@@ -241,15 +249,18 @@ const blank=type=>({type,site:C.field.name,made:day(),vendor:S.me?.rank==='edit'
 const mark=d=>{let h=0;for(const c of JSON.stringify([d.site,d.vendor,d.from,d.to,d.task,d.where,d.menText,d.men,d.work]))h=h*31+c.charCodeAt()|0;return h};
 const canEdit=r=>S.me.rank==='own'||S.me.rank==='edit'&&!r.done&&(!S.me.vendor||!r.id||r.vendor===S.me.vendor);
 const canDel=r=>r.id&&(S.me.rank==='own'||S.me.rank==='edit'&&r.by===S.me.uid&&!r.done);
+/* 앞달에 시작해 이번 달까지 이어지는 작업도 보이도록 석 달 전부터 읽습니다 */
+const back=m=>{const[y,n]=m.split('-').map(Number),d=new Date(y,n-4,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
 const vkey=v=>v.replace(/[.#$\[\]\/\s]/g,'_');
 const names=t=>[...new Set(t.split(/[\n\t,;]+/).map(x=>x.trim().replace(/\s+/g,' ')).filter(x=>x.length>1&&x.length<=30&&!/\d/.test(x)&&!/^(이름|성명|업체|업체명|소속|직종|공종|직책|직위|팀|연번|순번|번호|생년월일|나이|성별|국적|주소|연락처|전화번호|휴대폰|휴대폰번호|비고|남|여|내국인|외국인|NO\.?)$/i.test(x)))];
+const leftSign=d=>{const l=['s1','s2',...APPR.map(a=>a[0])].filter(k=>!d.signs?.[k]);return l.length===7?'서명 전':l.length?'남은 서명: '+l.map(k=>signName(k,d.type)).join(', '):'서명 모두 완료'};
 const roleOf=m=>m.rank==='own'?'원청 관리자':m.rank==='view'?'조회':m.vendor||'원청 직원';
 const merge=(b,m,x)=>{const o={...x};for(const k of Object.keys(m)){const v=m[k];
   if(Array.isArray(v)){o[k]=Array.from({length:Math.max(v.length,(x[k]||[]).length)},(_,i)=>v[i]!==undefined&&v[i]!==(b[k]||[])[i]?v[i]:(x[k]||[])[i]??v[i])}
   else if(v&&typeof v==='object'){const g={...x[k]};for(const s of new Set([...Object.keys(v),...Object.keys(b[k]||{})]))if(JSON.stringify(v[s])!==JSON.stringify(b[k]?.[s])){if(v[s])g[s]=v[s];else delete g[s]}o[k]=g}
   else if(v!==b[k])o[k]=v}return o};
 const dates=d=>d.from?(d.from.replaceAll('-','.')+(d.to&&d.to!==d.from?' ~ '+d.to.replaceAll('-','.'):'')):'';
-const nPhoto=d=>Object.keys(d.ph||{}).length,signed=d=>Object.keys(d.signs||{}).length;
+const nPhoto=d=>Object.keys(d.ph||{}).length;
 
 /* ══════ 양식 그리기 (화면 입력용 ed=true / 출력용 ed=false) ══════ */
 const hd=t=>`<div class="hd"><img src="./ci-dark.png" alt="HDC현대산업개발"><h2>${t}</h2><span></span></div>`;
@@ -262,7 +273,7 @@ function planSheet(ed){const d=R.d,T=TYPES[d.type];
  const lock=S.me?.vendor?'readonly':'list="vendors"';
  return `<section class="sheet plan">${hd(T.plan)}
  <div class="g g4">${L('현장명')}${f('site','aria-label="현장명"')}${L('작성일자')}${f('made','type="date" aria-label="작성일자"')}</div>
- <div class="g g4">${L('협력회사명')}${f('vendor',lock+' aria-label="협력회사명"')}${L('작업일자')}${ed?`<div class="v"><div class="dt"><input type="date" data-k="from" id="f-from" value="${E(d.from)}" aria-label="작업 시작일">~<input type="date" data-k="to" id="f-to" value="${E(d.to)}" aria-label="작업 종료일(하루면 비움)"></div></div>`:`<div class="v"><p>${E(dates(d))}</p></div>`}
+ <div class="g g4">${L('협력회사명')}${f('vendor',lock+' aria-label="협력회사명"')}${L('작업일자')}${ed?`<div class="v"><div class="dt"><input type="date" data-k="from" id="f-from" value="${E(d.from)}" aria-label="작업 시작일"><span>~</span><input type="date" data-k="to" id="f-to" value="${E(d.to)}" aria-label="작업 종료일(하루면 비움)"></div></div>`:`<div class="v"><p>${E(dates(d))}</p></div>`}
  ${L('주요 작업내용')}${f('task','aria-label="주요 작업내용"')}${L('작업위치')}${f('where','list="wheres" aria-label="작업위치"')}</div>
  <div class="g g4">${L('관리감독자','(당사)')}<div class="v">${sig('s1','인',ed)}</div>${L(...T.second)}<div class="v">${sig('s2','인',ed)}</div></div>
  <div class="g g2">${ed?`<div class="l"><span>작업인원</span><button type="button" id="pickM">명단에서 선택</button></div>`:L('작업인원')}${T.men===1?f('menText','aria-label="작업인원"'):`<div class="men">${d.men.map((m,i)=>`<div>${NUM[i]} 성명${ed?`<input data-men="${i}" id="m-${i}" list="mlist" value="${E(m)}" aria-label="작업인원 ${i+1}">`:`<b>${E(m)}</b>`}</div>`).join('')}</div>`}</div>
@@ -277,7 +288,7 @@ function checkSheet(ed){const d=R.d,T=TYPES[d.type];
 function photoSheet(ed){const d=R.d,T=TYPES[d.type];let h='';
  for(let p=0;p<d.caps.length;p+=6){ if(!ed&&p&&!d.caps.slice(p,p+6).some((c,i)=>c||F['ph_'+(p+i)]))continue;
   h+=`<section class="sheet">${hd(T.photo)}`;
-  for(let r=p;r<p+6;r+=2)h+=`<div class="ph">${[r,r+1].map(i=>{const im=F['ph_'+i];return `<div><div class="pic">${im?`<img src="${E(im)}" alt="${E(d.caps[i]||'이행 확인 사진')}">${ed?`<button type="button" class="danger" data-del="${i}">삭제</button>`:''}`:ed?`<label><input type="file" accept="image/*" data-ph="${i}" id="p-${i}"><b>사진 넣기</b>촬영 또는 앨범에서 선택</label>`:''}</div><div class="cap">${ed?`<input data-cap="${i}" id="q-${i}" value="${E(d.caps[i])}" placeholder="${i<2?'예: '+T.eg[i]:'내용'}" aria-label="사진 ${i+1} 내용">`:E(d.caps[i])}</div></div>`}).join('')}</div>`;
+  for(let r=p;r<p+6;r+=2)h+=`<div class="ph">${[r,r+1].map(i=>{const im=F['ph_'+i];return `<div><div class="pic">${im?`<img src="${E(im)}" alt="${E(d.caps[i]||'이행 확인 사진')}">${ed?`<button type="button" class="danger" data-del="${i}">삭제</button>`:''}`:ed?`<label><input type="file" accept="image/*" data-ph="${i}" id="p-${i}"><b>사진 넣기</b>${i<2?'예: '+T.eg[i]:''}</label>`:''}</div><div class="cap">${ed?`<input data-cap="${i}" id="q-${i}" value="${E(d.caps[i])}" placeholder="내용" aria-label="사진 ${i+1} 내용">`:E(d.caps[i])}</div></div>`}).join('')}</div>`;
   h+='</section>'}
  return h}
 
@@ -285,14 +296,14 @@ function photoSheet(ed){const d=R.d,T=TYPES[d.type];let h='';
 function nav(p){page=p;R=null;F={};dirty=false;dirtyF.clear();scrollTo(0,0);$('#nTeam').hidden=S.me.rank!=='own'}
 function showList(){nav('list');const host=!S.me.vendor;
  $('#main').innerHTML=`${S.me.rank!=='view'?`<div class="new">${Object.entries(TYPES).map(([k,t])=>`<button data-new="${k}">${t.name} 작업계획서<small>새로 작성</small></button>`).join('')}</div>`:''}
- <div class="bar"><input type="month" id="fm" value="${S.month}" aria-label="작업 월">${host?`<select id="fv" aria-label="협력회사"><option value="">전체 업체</option>${(C.vendors||[]).map(v=>`<option>${E(v)}</option>`).join('')}</select>`:''}<input class="q" id="fq" type="search" placeholder="작업내용·위치 검색" aria-label="검색"></div>
+ <div class="bar"><input type="month" id="fm" value="${S.month}" aria-label="작업 월">${host?`<select id="fv" aria-label="협력회사"><option value="">전체 업체</option>${VEN().map(v=>`<option>${E(v)}</option>`).join('')}</select>`:''}<input class="q" id="fq" type="search" placeholder="작업내용·위치 검색" aria-label="검색"></div>
  <div class="list" id="list"><div class="empty">불러오는 중입니다.</div></div>`;
  if(host)$('#fv').value=S.fv;else S.fv=S.me.vendor;$('#fq').value=S.fq;watch()}
-function watch(){stop&&stop();stop=db.watch(S.month,o=>{S.rows=rows(o);drawList()},e=>{const l=$('#list');if(l)l.innerHTML='<div class="empty">목록을 불러오지 못했습니다. 새로고침해도 같으면 원청 안전관리자에게 알려 주세요.</div>';console.error(e)})}
+function watch(){stop&&stop();stop=db.watch(S.month,o=>{S.rows=rows(o).filter(r=>r.date.slice(0,7)<=S.month&&(r.d.to||r.date).slice(0,7)>=S.month);drawList()},e=>{const l=$('#list');if(l)l.innerHTML='<div class="empty">목록을 불러오지 못했습니다. 새로고침해도 같으면 원청 안전관리자에게 알려 주세요.</div>';console.error(e)})}
 const rows=o=>Object.entries(o).map(([id,v])=>{try{return{...v,id,d:JSON.parse(v.doc)}}catch{return null}}).filter(Boolean).sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at);
 function drawList(){const l=$('#list');if(!l)return;
  const rs=S.rows.filter(r=>(!S.fv||r.vendor===S.fv)&&(!S.fq||(r.d.task+r.d.where+r.vendor+r.d.work).includes(S.fq)));
- l.innerHTML=rs.map(r=>{const d=r.d,b=d.checks.filter(x=>x==='부적합').length;return `<button class="li" data-open="${E(r.id)}"><b>${E(r.date.slice(5).replace('-','.'))}${d.to&&d.to!==d.from?'~'+E(d.to.slice(5).replace('-','.')):''}</b><b>${TYPES[d.type]?.name||''}</b><span>${E(r.vendor)}</span><span class="w">${E(d.task||'(작업내용 미입력)')} <span class="m">${E(d.where)}</span></span><span class="m k">점검 ${d.checks.filter(Boolean).length}/${d.checks.length}${b?` <span class="bad">부적합 ${b}</span>`:''} · 사진 ${nPhoto(d)} · 서명 ${signed(d)}/7</span><span class="st${r.done?' done':''}">${r.done?'등록완료':'작성중'}</span></button>`}).join('')||`<div class="empty">${S.rows.length?'조건에 맞는 계획서가 없습니다.':E(S.month.replace('-','년 '))+'월에 등록된 계획서가 없습니다.'}</div>`}
+ l.innerHTML=rs.map(r=>{const d=r.d,b=d.checks.filter(x=>x==='부적합').length;return `<button class="li" data-open="${E(r.id)}"><b>${E(r.date.slice(5).replace('-','.'))}${d.to&&d.to!==d.from?'~'+E(d.to.slice(5).replace('-','.')):''}</b><b>${TYPES[d.type]?.name||''}</b><span>${E(r.vendor)}</span><span class="w">${E(d.task||'(작업내용 미입력)')} <span class="m">${E(d.where)}</span></span><span class="m k">점검 ${d.checks.filter(Boolean).length}/${d.checks.length}${b?` <span class="bad">부적합 ${b}</span>`:''} · 사진 ${nPhoto(d)}<br>${E(leftSign(d))}</span><span class="st${r.done?' done':''}">${r.done?'등록완료':'작성중'}</span></button>`}).join('')||`<div class="empty">${S.rows.length?'조건에 맞는 계획서가 없습니다.':E(S.month.replace('-','년 '))+'월에 등록된 계획서가 없습니다.'}</div>`}
 
 /* ══════ 편집 ══════ */
 const dkey=()=>'permit-'+C.field.code+'-'+(R.id||'new-'+R.d.type);
@@ -305,10 +316,10 @@ async function open(r){
   if(a==='y'){for(const k of Object.keys(dr.signs||{}))if(!F['sig_'+k])delete dr.signs[k];for(const k of Object.keys(dr.ph||{}))if(!F['ph_'+k])delete dr.ph[k];R.d={...R.d,...dr};dirty=true}else if(a==='x')dropDraft()}
  R.base=structuredClone(r.d);scrollTo(0,0);draw()}
 function draw(){const ed=canEdit(R),y=scrollY,old=Object.values(R.d.signs).some(s=>s.h!==mark(R.d));
- $('#main').innerHTML=`<datalist id="vendors">${(C.vendors||[]).map(v=>`<option value="${E(v)}">`).join('')}</datalist><datalist id="mlist"></datalist><datalist id="wheres">${(C.map?.zones||[]).map(z=>`<option value="${E(z.seg+' '+z.name)}">`).join('')}</datalist>
+ $('#main').innerHTML=`<datalist id="vendors">${VEN().map(v=>`<option value="${E(v)}">`).join('')}</datalist><datalist id="mlist"></datalist><datalist id="wheres">${(C.map?.zones||[]).map(z=>`<option value="${E(z.seg+' '+z.name)}">`).join('')}</datalist>
  <div class="tools"><div class="tabs">${[['plan','1 계획서'],['check','2 체크리스트'],['photo','3 사진']].map(t=>`<button data-tab="${t[0]}" class="${tab===t[0]?'on':''}" aria-pressed="${tab===t[0]}">${t[1]}</button>`).join('')}</div>
- ${!R.id&&ed?'<button id="load">지난 계획서 불러오기</button>':''}${R.id&&S.me.rank!=='view'?'<button id="moreB">더보기</button>':''}</div>
- <p class="info${old?' warn':''}">${old?'주황색 테두리의 서명은 계획 내용이 바뀌기 전에 받은 것입니다. 내용을 확인하고 다시 서명받으세요.':R.done?(ed?'등록완료된 계획서입니다.':'등록완료되어 수정할 수 없습니다. 수정이 필요하면 원청 관리자에게 완료 취소를 요청하세요.'):ed?'노란 칸을 누르면 입력할 수 있습니다. 서명 칸은 누르면 서명창이 열립니다.':'조회만 할 수 있습니다.'}</p>
+ ${!R.id&&ed&&tab==='plan'?'<button id="load">지난 계획서 불러오기</button>':''}${R.id&&S.me.rank!=='view'?'<button id="moreB">더보기</button>':''}</div>
+ <p class="info${old?' warn':''}">${old?'주황색 테두리의 서명은 계획 내용이 바뀌기 전에 받은 것입니다. 내용을 확인하고 다시 서명받으세요.':R.done?(ed?'등록완료된 계획서입니다.':'등록완료되어 수정할 수 없습니다. 수정이 필요하면 원청 관리자에게 완료 취소를 요청하세요.'):ed?(R.id||tab!=='plan'?'':'노란 칸을 눌러 입력하세요.'):'조회만 할 수 있습니다.'}</p>
  <div id="sheet">${{plan:planSheet,check:checkSheet,photo:photoSheet}[tab](ed)}</div>${tab==='photo'&&ed&&R.d.caps.length<18?'<p style="text-align:center"><button id="more">사진 6칸 추가</button></p>':''}${tab==='plan'?signLog():''}
  <div class="foot"><button id="back">목록</button><button id="prt">출력</button>${ed?`<button id="save"${R.done?' class="main"':''}>저장</button>${R.done?'':'<button id="done" class="main">등록완료</button>'}`:''}</div>`;
  document.querySelectorAll('#sheet textarea').forEach(grow);fillMen();scrollTo(0,y)}
@@ -317,7 +328,7 @@ async function pickMen(){const w=S.wk[R.d.vendor]||[],one=TYPES[R.d.type].men===
  const p=ask('작업인원 선택',`<input type="text" id="mq" placeholder="이름 검색" aria-label="이름 검색"><div class="mpick">${all.map(n=>`<label class="pick"><input type="checkbox" value="${E(n)}"${cur.includes(n)?' checked':''}>${E(n)}</label>`).join('')}</div>`,[['취소',null],['선택 완료',()=>{const v=[...document.querySelectorAll('.mpick input:checked')].map(i=>i.value);if(!one&&v.length>8){toast('양식 칸이 8개라 8명까지 선택할 수 있습니다.',true);return}return v},'main']]);
  $('#mq').oninput=e=>document.querySelectorAll('.mpick label').forEach(l=>l.hidden=!l.textContent.includes(e.target.value.trim()));
  const v=await p;if(!v)return;if(one)R.d.menText=v.join(', ');else R.d.men=Array.from({length:8},(_,i)=>v[i]||'');touch();draw()}
-const signName=k=>({s1:'관리감독자(당사)',s2:TYPES[R.d.type].second.join('')}[k]||APPR.find(a=>a[0]===k)[1].replace('\n',' '));
+const signName=(k,ty=R.d.type)=>({s1:'관리감독자(당사)',s2:TYPES[ty].second.join('')}[k]||APPR.find(a=>a[0]===k)[1].replace('\n',' '));
 const signLog=()=>{const l=Object.entries(R.d.signs).sort((a,b)=>a[1].at-b[1].at);return l.length?`<div class="sglog"><p><b>서명 기록</b> (출력되지 않음)</p>${l.map(([k,s])=>{const t=new Date(s.at);return`<p>${E(signName(k))} · ${E(s.name)} · ${t.getMonth()+1}.${t.getDate()} ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}${s.u?' · 입력 계정 '+E(s.u):''}</p>`}).join('')}</div>`:''};
 const grow=t=>{t.style.height='0px';t.style.minHeight='0';t.style.height=Math.max(t.id==='f-work'?128:54,t.scrollHeight)+'px'};
 const touch=()=>{dirty=true;saveDraft()};
@@ -387,12 +398,15 @@ const tel=p=>String(p||'').replace(/^(\d{3})(\d{3,4})(\d{4})$/,'$1-$2-$3');
 function showTeam(){nav('team');stop&&stop();stop=null;$('#main').innerHTML='<div class="team" id="team"></div>';drawTeam()}
 function drawTeam(){const n=Object.entries(S.joins).filter(([u,j])=>j.state!=='off'&&!S.mem[u]).length;$('#nWait').hidden=!n;$('#nWait').textContent=n;
  const t=$('#team');if(!t)return;const J=Object.entries(S.joins),wait=J.filter(([u,j])=>j.state!=='off'&&!S.mem[u]),off=J.filter(([u,j])=>j.state==='off'&&!S.mem[u]);
- const vs=[...new Set([...(C.vendors||[]).filter(v=>v!==HOST),...J.map(([,j])=>j.vendor).filter(v=>v!==HOST)])];
+ const vs=[...new Set([...VEN().filter(v=>v!==HOST),...J.map(([,j])=>j.vendor).filter(v=>v!==HOST)])];
  const pick=(u,m)=>`<select data-role="${E(u)}" id="r-${E(u)}" aria-label="권한">${vs.map(v=>`<option value="v:${E(v)}"${m.vendor===v?' selected':''}>협력사 · ${E(v)}</option>`).join('')}<option value="edit"${m.rank==='edit'&&!m.vendor||m.vendor===HOST?' selected':''}>원청 직원 (서명·수정)</option><option value="own"${m.rank==='own'?' selected':''}>원청 관리자</option>${m.rank==='view'?'<option value="view" selected>조회만</option>':''}</select>`;
  t.innerHTML=`<h2>승인 대기 ${wait.length}명</h2>${wait.map(([u,j])=>`<div class="mem"><div><b>${E(j.name)}</b> <span class="m">${E(j.vendor)} · ${E(tel(j.phone))}</span></div><div class="row">${pick(u,{vendor:j.vendor})}<button class="main" data-ok="${E(u)}">승인</button><button data-off="${E(u)}">거절</button></div></div>`).join('')||'<p class="info">대기 중인 가입 신청이 없습니다.</p>'}
  <h2>사용 중 ${Object.keys(S.mem).length}명</h2>${Object.entries(S.mem).map(([u,v])=>{const m=typeof v==='string'?{rank:v}:v,j=S.joins[u],me=u===S.me.uid;return `<div class="mem"><div><b>${E(m.name||j?.name||'이름 없음')}</b>${me?' (나)':''} <span class="m">${E(roleOf(m))}${j?' · '+E(tel(j.phone)):' · 상황판 계정'}</span></div>${me||!j?'':`<div class="row">${pick(u,m)}<button data-reset="${E(u)}">비밀번호 초기화</button><button class="danger" data-off="${E(u)}">차단</button></div>`}</div>`}).join('')}
  ${off.length?`<h2>차단 ${off.length}명</h2>${off.map(([u,j])=>`<div class="mem"><div><b>${E(j.name)}</b> <span class="m">${E(j.vendor)} · ${E(tel(j.phone))}</span></div><div class="row">${pick(u,{vendor:j.vendor})}<button data-ok="${E(u)}">다시 허용</button></div></div>`).join('')}`:''}
- <h2>근로자 명단</h2><p class="info">이름을 넣어 두면 작업인원 칸에서 골라 쓸 수 있습니다. 협력사에는 자기 업체 명단만 보입니다.</p>${[...new Set([...(C.vendors||[]),...J.map(([,j])=>j.vendor),...Object.keys(S.wk)])].map(v=>`<div class="mem"><div><b>${E(v)}</b> <span class="m">${(S.wk[v]||[]).length}명</span></div><div class="row"><button data-wk="${E(v)}">명단 수정</button></div></div>`).join('')}`}
+ <h2>업체 · 근로자 명단 <button id="addV">업체 추가</button></h2><p class="info">이름을 넣어 두면 작업인원 칸에서 골라 쓸 수 있습니다. 협력사에는 자기 업체 명단만 보입니다.</p>${[...new Set([...VEN(),...J.map(([,j])=>j.vendor),...Object.keys(S.wk)])].map(v=>`<div class="mem"><div><b>${E(v)}</b> <span class="m">${(S.wk[v]||[]).length}명</span></div><div class="row"><button data-wk="${E(v)}">명단 수정</button>${S.ven[vkey(v)]?`<button data-dv="${E(v)}">업체 삭제</button>`:''}</div></div>`).join('')}`}
+async function addVen(){const v=await ask('업체 추가','<input type="text" id="vn" maxlength="60" placeholder="업체명" aria-label="업체명"><p class="info">추가하면 가입 화면과 작업계획서의 업체 목록에 바로 나옵니다.</p>',[['취소',0],['추가',()=>{const n=$('#vn').value.trim().replace(/\s+/g,' ');if(!n){toast('업체명을 입력하세요.',true);return}if(VEN().some(x=>vkey(x)===vkey(n))){toast('이미 있는 업체입니다.',true);return}return n},'main']]);
+ if(v)try{await db.put({['vendors/'+vkey(v)]:{v}});toast(v+' 업체를 추가했습니다.')}catch(e){fail(e)}}
+async function delVen(v){if(!await ask('업체를 목록에서 뺄까요?',`<p>${E(v)}의 근로자 명단도 함께 지워집니다. 회원과 이미 작성한 계획서는 그대로 남습니다.</p>`,[['취소',0],['삭제',1,'danger']]))return;try{await db.put({['vendors/'+vkey(v)]:null,['workers/'+vkey(v)]:null});delete S.wk[v];toast('목록에서 뺐습니다.');drawTeam()}catch(e){fail(e)}}
 async function editWk(v){const t=await ask(v+' 근로자 명단',`<p class="info">엑셀에서 <b>이름 열만</b> 복사해 붙여넣으세요. 한 줄에 한 명입니다. 숫자가 섞인 항목은 자동으로 빠집니다.</p><textarea id="wt2" rows="12" aria-label="근로자 이름">${E((S.wk[v]||[]).join('\n'))}</textarea>`,[['취소',null],['저장',()=>$('#wt2').value,'main']]);if(t==null)return;
  const n=names(t).sort((a,b)=>a.localeCompare(b,'ko')),o=t.split(/[\n\t,;]+/).filter(x=>x.trim()).length-n.length;if(!n.length&&t.trim()){toast('이름을 찾지 못했습니다. 이름 열을 복사했는지 확인하세요.',true);return}
  try{await db.put({['workers/'+vkey(v)]:n.length?{v,names:n.join('\n')}:null});if(n.length)S.wk[v]=n;else delete S.wk[v];toast(`${v} ${n.length}명을 저장했습니다.${o>0?` 중복되거나 이름이 아닌 항목 ${o}개는 뺐습니다.`:''}`);drawTeam()}catch(e){fail(e)}}
@@ -434,7 +448,7 @@ $('#main').addEventListener('change',e=>{const t=e.target,x=t.dataset;
  else if(x.ck){R.d.checks[x.ck]=t.checked?t.value:'';document.querySelectorAll(`[data-ck="${x.ck}"]`).forEach(o=>{if(o!==t)o.checked=false});touch()}
  else if(x.ph&&t.files[0])photo(+x.ph,t.files[0])});
 $('#main').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
- if(x.new)open({d:blank(x.new)});else if(x.ok||x.off||x.reset)team(x);else if(b.id==='load')load();else if(b.id==='moreB')more();else if(b.id==='pickM')pickMen();else if(x.wk!==undefined)editWk(x.wk);
+ if(x.new)open({d:blank(x.new)});else if(x.ok||x.off||x.reset)team(x);else if(b.id==='load')load();else if(b.id==='moreB')more();else if(b.id==='pickM')pickMen();else if(x.wk!==undefined)editWk(x.wk);else if(b.id==='addV')addVen();else if(x.dv)delVen(x.dv);
  else if(x.open){const r=S.rows.find(r=>r.id===x.open);if(r)open({...r,d:structuredClone(r.d)})}
  else if(x.tab){tab=x.tab;draw();scrollTo(0,0)}else if(x.sig)sign(x.sig);
  else if(x.del){delete F['ph_'+x.del];dirtyF.add('ph_'+x.del);delete R.d.ph?.[x.del];touch();draw()}
@@ -460,16 +474,17 @@ const err=(i,m)=>{const e=$(i);e.hidden=!m;e.textContent=m||''};
 const digits=s=>s.replace(/\D/g,''),mail=(p,v)=>p+'-'+v+'@'+C.firebase.authDomain;
 /* 가입 화면. half=계정은 만들어졌고 이름·업체만 남은 경우 */
 function joinForm(msg,phone,half){show(['join']);$('#jt').textContent=half?'이름과 업체를 입력하세요':'가입하기';$('#jm').hidden=!msg;$('#jm').textContent=msg||'';$('#jacc').hidden=!!half;for(const i of['jp','j1','j2'])$('#'+i).required=!half;if(phone)$('#jp').value=phone;err('#jerr')}
-$('#jv').innerHTML='<option value="">선택하세요</option>'+(C.vendors||[]).map(v=>`<option>${E(v)}</option>`).join('')+'<option value="*">목록에 없음 (직접 입력)</option>';
+const fillVen=()=>{const j=$('#jv'),k=j.value;j.innerHTML='<option value="">선택하세요</option>'+VEN().map(v=>`<option>${E(v)}</option>`).join('')+'<option value="*">목록에 없음 (직접 입력)</option>';j.value=k;const f=$('#fv');if(f)f.innerHTML='<option value="">전체 업체</option>'+VEN().map(v=>`<option>${E(v)}</option>`).join(''),f.value=S.fv;drawTeam()};fillVen();
+const listen=()=>db.vendors(v=>{S.ven=v;fillVen()});
 $('#jv').onchange=()=>{const o=$('#jv').value==='*';$('#jv2').hidden=!o;$('#jv2').required=o};
 $('#goJoin').onclick=()=>joinForm('',/@/.test($('#em').value)?'':digits($('#em').value));
 if(DEMO){$('#demo').hidden=false;$('#goLogin').onclick=()=>{};
  for(const[k,task,where,vendor]of[['high','(예시) 이동식 틀비계 조립','2구간 공동주택2',C.vendors?.[1]||'협력사'],['fire','(예시) 강관 용단','1구간 의료시설',C.vendors?.[1]||'협력사']]){const d=blank(k);Object.assign(d,{vendor,task,where});mem.plans['ex-'+k]={type:k,date:d.from,vendor,by:'demo',at:1,rev:1,done:false,doc:JSON.stringify(d)}}
  mem.members={demo:{rank:'own',name:'연습'},u2:{rank:'edit',vendor:C.vendors?.[1],name:'예시 소장'}};mem.joins={u1:{name:'예시 신청자',vendor:C.vendors?.[1],phone:'01000000001',at:1},u2:{name:'예시 소장',vendor:C.vendors?.[1],phone:'01000000002',at:1}};
  {const v=C.vendors?.[1]||'협력사';mem.workers={[vkey(v)]:{v,names:'예시 김하나\n예시 이두리\n예시 박세찬'}}}
- enter({uid:'demo',rank:'own',name:'연습'})
+ enter({uid:'demo',rank:'own',name:'연습'});listen()
 }else if(!window.firebase){show(['auth']);err('#aerr','인터넷 연결을 확인하고 새로고침하세요.')}
-else{firebase.initializeApp(C.firebase);const auth=firebase.auth();let off=null,joining=false,note=null;
+else{firebase.initializeApp(C.firebase);listen();const auth=firebase.auth();let off=null,joining=false,note=null;
  const phoneOf=u=>(u.email.match(/^(01\d{8,9})-(\d+)@/)||[]);
  const saveJoin=async(u,phone)=>{const v=$('#jv').value;await ref('joins/'+u.uid).set({name:$('#jn').value.trim(),vendor:v==='*'?$('#jv2').value.trim():v,phone,at:Date.now()})};
  const follow=u=>{off&&off();const[,phone,ver]=phoneOf(u),m=ref('members/'+u.uid),j=ref('joins/'+u.uid);let mv,jv,n=0;

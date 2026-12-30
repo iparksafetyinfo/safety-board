@@ -260,6 +260,19 @@
             }
           }
         },
+        "vendors": {
+          ".read": true,
+          "$v": {
+            ".write": "auth != null && (root.child('field').child($code).child('members').child(auth.uid).val() === 'own' || root.child('field').child($code).child('members').child(auth.uid).child('rank').val() === 'own')",
+            ".validate": "newData.hasChildren(['v'])",
+            "v": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60"
+            },
+            "$o": {
+              ".validate": false
+            }
+          }
+        },
         "$rest": {
           ".read": false,
           ".write": false
