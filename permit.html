@@ -157,6 +157,7 @@ canvas{width:100%;height:190px;border:1px solid #9b9ca0;touch-action:none;displa
 </head>
 <body>
 <header class="top" id="top" hidden><img src="./ci-light.png" alt="HDC현대산업개발"><b>작업계획서</b><nav><button id="nList">목록</button><button id="nTeam" hidden>회원관리<em id="nWait" hidden></em></button><button id="nMe">내 정보</button></nav></header>
+<div class="demo" id="upd" hidden>새 버전이 있습니다. <button id="updB">저장하고 새로고침</button></div>
 <div class="demo" id="demo" hidden>연습 화면입니다. 입력한 내용은 저장되지 않고, 새로고침하면 사라집니다.</div>
 <form class="auth" id="auth" hidden>
   <img src="./ci-dark.png" alt="HDC현대산업개발"><h1>고소·화기·밀폐 작업계획서</h1>
@@ -207,6 +208,7 @@ const TYPES={
 const APPR=[['a1','협력회사\n소장'],['a2','공사담당'],['a3','(공종)\n책임자'],['a4','안전보건\n책임자'],['a5','현장소장']];
 const OPT=['적합','부적합','해당없음'],NUM='①②③④⑤⑥⑦⑧';
 
+const VER='2026-12-30.7';
 const C=window.FIELD||{field:{code:'DEMO',name:'',},vendors:[],roles:{}},$=s=>document.querySelector(s);
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const DEMO=new URLSearchParams(location.search).has('demo');
@@ -306,7 +308,7 @@ function photoSheet(ed){const d=R.d,T=TYPES[d.type];let h='';
  return h}
 
 /* ══════ 목록 ══════ */
-function nav(p){page=p;R=null;F={};dirty=false;dirtyF.clear();scrollTo(0,0);$('#nTeam').hidden=S.me.rank!=='own'}
+function nav(p){if(!$('#upd').hidden){location.reload();return}page=p;R=null;F={};dirty=false;dirtyF.clear();scrollTo(0,0);$('#nTeam').hidden=S.me.rank!=='own'}
 function showList(){nav('list');const host=!S.me.vendor;
  $('#main').innerHTML=`${S.me.rank!=='view'?`<div class="new">${Object.entries(TYPES).map(([k,t])=>`<button data-new="${k}">${t.name} 작업계획서<small>새로 작성</small></button>`).join('')}</div>`:''}
  <div id="mine"></div>
@@ -400,8 +402,8 @@ async function finish(){const d=R.d,T=TYPES[d.type],miss=[],must=[];
 async function leave(go=showList){if(dirty){const a=await ask('저장하지 않았습니다','<p>변경한 내용을 저장할까요?</p>',[['저장 안 함','n'],['저장','y','main']]);if(!a)return;if(a==='y'&&!await save(R.done))return;if(a==='n')dropDraft()}go()}
 
 /* 서명창 */
-async function padDlg(title,html,btns,name){let ink=false,c,x,bx,on=false;const clear=()=>{x.clearRect(0,0,c.width,c.height);ink=false;bx=[1e9,1e9,0,0]};
- const p=ask(title,html+'<canvas id="pad" aria-label="서명 그리기"></canvas><p class="info" style="margin:6px 0 0">손가락이나 마우스로 서명하세요.</p>',[...btns,['지우기',()=>{clear();return undefined}],['취소',0],['확인',()=>{const n=name||$('#sn').value.trim();if(!n){toast('성명을 입력하세요.',true);return}if(!ink){toast('서명을 그려 주세요.',true);return}return{n,img:trim(),keep:!!$('#keep')?.checked}},'main']]);
+async function padDlg(title,html,btns,name,nameOk){let ink=false,c,x,bx,on=false;const clear=()=>{x.clearRect(0,0,c.width,c.height);ink=false;bx=[1e9,1e9,0,0]};
+ const p=ask(title,html+'<canvas id="pad" aria-label="서명 그리기"></canvas><p class="info" style="margin:6px 0 0">손가락이나 마우스로 서명하세요.</p>',[...btns,['지우기',()=>{clear();return undefined}],['취소',0],['확인',()=>{const n=name||$('#sn').value.trim();if(!n){toast('성명을 입력하세요.',true);return}if(!ink&&!nameOk){toast('서명을 그려 주세요.',true);return}return{n,img:ink?trim():null,keep:!!$('#keep')?.checked}},'main']]);
  c=$('#pad');const b=c.getBoundingClientRect();c.width=b.width*2;c.height=b.height*2;x=c.getContext('2d');x.scale(2,2);x.lineWidth=3;x.lineCap=x.lineJoin='round';x.strokeStyle='#111';bx=[1e9,1e9,0,0];
  const at=e=>{const q=c.getBoundingClientRect(),X=e.clientX-q.left,Y=e.clientY-q.top;bx=[Math.min(bx[0],X),Math.min(bx[1],Y),Math.max(bx[2],X),Math.max(bx[3],Y)];return[X,Y]};
  c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);on=true;x.beginPath();x.moveTo(...at(e))};c.onpointermove=e=>{if(on){x.lineTo(...at(e));x.stroke();ink=true}};c.onpointerup=c.onpointercancel=()=>on=false;
@@ -415,8 +417,9 @@ async function sign(k){if(S.me.vendor&&!['s2','a1'].includes(k)){toast('이름�
  const put=(n,img)=>{R.d.signs[k]={name:n,at:Date.now(),h:mark(R.d),uid:S.me.uid,u:S.me.name||S.me.email||''};(R.d.who??={})[k]=n;if(k==='s1'&&F.by_s1){delete F.by_s1;dirtyF.add('by_s1')}F['sig_'+k]=img;dirtyF.add('sig_'+k);touch();draw()};
  /* 등록해 둔 본인 서명은 한 번 눌러 바로 넣습니다 */
  if(S.sig&&me&&(!s&&(!who||who===me)||s?.auto&&s.name===me||stale&&s.uid===S.me.uid&&s.name===me)){put(me,S.sig);toast(me+' 서명을 넣었습니다. 저장을 눌러야 반영됩니다. 다시 누르면 바꿀 수 있습니다.');return}
- const v=await padDlg('서명 · '+signName(k),`<input type="text" id="sn" placeholder="성명" aria-label="성명" value="${E(s?.name||who||me)}" list="supers"><datalist id="supers">${[...new Set(Object.values(C.roles||{}).flatMap(r=>Array.isArray(r)?r:Object.values(r).flat()))].map(n=>`<option value="${E(n.replace(/ \(.*/,''))}">`).join('')}</datalist>${me&&!S.sig?`<label class="pick"><input type="checkbox" id="keep">${E(me)} 본인 서명으로 등록해 다음부터 바로 넣기</label>`:''}`,s?[['서명 삭제',()=>'del','danger']]:[]);
+ const v=await padDlg('서명 · '+signName(k),`<input type="text" id="sn" placeholder="성명" aria-label="성명" value="${E(s?.name||who||me)}" list="supers"><datalist id="supers">${[...new Set(Object.values(C.roles||{}).flatMap(r=>Array.isArray(r)?r:Object.values(r).flat()))].map(n=>`<option value="${E(n.replace(/ \(.*/,''))}">`).join('')}</datalist>${me&&!S.sig?`<label class="pick"><input type="checkbox" id="keep">${E(me)} 본인 서명으로 등록해 다음부터 바로 넣기</label>`:''}<p class="info" style="margin:0 0 8px">이름만 적고 확인을 눌러도 됩니다. 서명은 본인이 나중에 하면 됩니다.</p>`,s?[['서명 삭제',()=>'del','danger']]:[],'',true);
  if(!v)return;if(v==='del'){dropSign(k);touch();draw();return}
+ if(!v.img){if(s&&s.name===v.n)return;if(s)dropSign(k);(R.d.who??={})[k]=v.n;autoFill(k);touch();draw();toast(R.d.signs[k]?v.n+' 관리감독자의 등록된 서명을 넣었습니다.':'이름만 넣었습니다. 서명은 본인이 나중에 하면 됩니다.');return}
  put(v.n,v.img);if(v.keep){if(v.n!==me)toast('성명이 본인 이름과 달라 서명을 등록하지 않았습니다.',true);else try{await keepSig(v.img);toast('본인 서명으로 등록했습니다.')}catch(e){fail(e)}}}
 /* 사진 축소 */
 async function photo(i,file){try{const b=await createImageBitmap(file,{imageOrientation:'from-image'}),z=Math.min(1,1280/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*z;c.height=b.height*z;c.getContext('2d').drawImage(b,0,0,c.width,c.height);
@@ -496,6 +499,13 @@ $('#main').addEventListener('click',async e=>{const b=e.target.closest('button')
 });
 $('#nList').onclick=()=>R?leave():showList();$('#nTeam').onclick=()=>R?leave(showTeam):showTeam();$('#nMe').onclick=myInfo;
 addEventListener('beforeunload',e=>{if(dirty&&!DEMO)e.preventDefault()});
+
+/* ══════ 새 버전 확인: 작성 중이 아니면 스스로 새로고침, 작성 중이면 안내만 ══════ */
+let vAt=0;async function newer(){if(DEMO||Date.now()-vAt<60000)return;vAt=Date.now();try{const v=(await(await fetch(location.pathname,{cache:'no-store'})).text()).match(/const VER='([^']+)'/)?.[1];if(!v||v===VER)return;
+ if(dirty||R||busy||$('#dlg').open||!$('#join').hidden){$('#upd').hidden=false;return}
+ if(sessionStorage.getItem('permit-ver')===v)return;sessionStorage.setItem('permit-ver',v);location.reload()}catch(e){console.error(e)}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)newer()});setInterval(newer,300000);setTimeout(newer,1500);
+$('#updB').onclick=async()=>{if(dirty&&!await save(!!R?.done))return;location.reload()};
 
 /* ══════ 접속 ══════ */
 const show=v=>{for(const i of['auth','join','wait','main','top'])$('#'+i).hidden=!v.includes(i)};
